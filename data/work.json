@@ -28,7 +28,7 @@
       "title": "SEASON FLUX PIPELINE",
       "desc": "A class project with industry partners, where our team of four built software that turns a season of half-hour carbon flux maps into one total per plot.",
       "image": "img/work-season-map.jpg",
-      "alt": "A synthetic carbon flux map from the pipeline demo",
+      "alt": "The app's map of a made-up test site, with every plot shaded by its season total",
       "href": "work/season-pipeline.html"
     },
     {

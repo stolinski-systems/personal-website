@@ -104,10 +104,27 @@
     </div>
   </section>
 
-  <section class="case-body light" id="season-build">
+  <section class="case-body light" id="the-app">
     <div class="case-wide">
-      <h2 class="case-h2">Watch a season build</h2>
-      <p class="sp-intro">This demo uses a made-up field generated in your browser. Press Play to watch a day go by half hour by half hour while the season total builds beside it. Then step through what the pipeline does with each map.</p>
+      <h2 class="case-h2">The app</h2>
+      <p>These are screenshots of the app we delivered. It is running on the project's own made-up test site (300 plots over 16 weeks), so no partner data is shown. I swapped our partners' names out of the labels and changed nothing else. Pick a screen, or click the picture to go to the next one.</p>
+      <div class="shots" data-shots>
+        <div class="shots-tabs" role="tablist" aria-label="Pipeline app screens">
+          <button type="button" role="tab" aria-selected="true" data-src="media/pipeline-1-library.jpg" data-cap="The library lists each season that has been loaded and whether it finished processing.">1. Library</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/pipeline-2-map.jpg" data-cap="The season total for every plot. Clicking a plot shows its numbers and how it built up week by week.">2. The map</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/pipeline-3-found.jpg" data-cap="The findings page says what the maps can and can't show. The maps carry detail at about 16 meters, which is much larger than one plot.">3. What we found</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/pipeline-4-compare.jpg" data-cap="Five seed products compared against their neighbours. An interval that crosses zero means no difference.">4. Compare</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/pipeline-5-data.jpg" data-cap="How much data passed the quality filter, which days were missing or set aside, and the files to download.">5. Data quality</button>
+        </div>
+        <figure class="shots-frame"><img src="media/pipeline-1-library.jpg" alt="The library lists each season that has been loaded and whether it finished processing." width="1600" height="1000"><figcaption>The library lists each season that has been loaded and whether it finished processing.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body" id="season-build">
+    <div class="case-wide">
+      <h2 class="case-h2">How a season adds up</h2>
+      <p class="sp-intro">This one is a drawing I made to explain the method, and it isn't the app. It uses a made-up field generated in your browser. Press Play to watch a day go by half hour by half hour while the season total builds beside it. Then step through what the pipeline does with each map.</p>
 
       <div class="sp-demo" id="sp-demo">
         <div class="sp-head">
@@ -162,7 +179,7 @@
     </div>
   </section>
 
-  <section class="case-body">
+  <section class="case-body light">
     <div class="case-wide">
       <h2 class="case-h2">The pipeline, in six steps</h2>
       <p class="sp-intro">Each step has one job and hands a plain file to the next. That made every step testable by itself, which mattered because AI tools were writing a lot of the code.</p>
@@ -236,7 +253,7 @@
     </div>
   </section>
 
-  <section class="case-body light">
+  <section class="case-body">
     <div class="case-col">
       <h2 class="case-h2">What we learned about the sensor's resolution</h2>
       <p>The maps come on a 3 meter grid, which looks sharp. But each value is smoothed over a wider area than its own cell, and the effective resolution works out to about 16 meters. Our plots were about 1.5 by 3 meters.</p>
@@ -245,7 +262,7 @@
     </div>
   </section>
 
-  <section class="case-body">
+  <section class="case-body light">
     <div class="case-col">
       <h2 class="case-h2">Built with AI-assisted development</h2>
       <p>We built this software with AI-assisted development (the point of the course was to use AI as much as possible). AI coding tools wrote a lot of the code, which let four people deliver a full pipeline and app in one semester, but it also meant we had to check the work carefully.</p>
@@ -266,7 +283,7 @@
     </div>
   </section>
 
-  <section class="case-body light">
+  <section class="case-body">
     <div class="case-col">
       <h2 class="case-h2">By the numbers</h2>
       <p>"Measured" means counted or timed on the real build. "Setting" is a choice we made.</p>
@@ -289,7 +306,7 @@
   </section>
 
   <section class="case-honest">
-    <p><strong>About this page.</strong> This was a team project, and I led our team of four. We built the software with AI-assisted development and checked it ourselves. Our partners aren't named here because the data is theirs, and everything in the demo on this page is synthetic.</p>
+    <p><strong>About this page.</strong> This was a team project, and I led our team of four. We built the software with AI-assisted development and checked it ourselves. Our partners aren't named here because the data is theirs, and everything in the screenshots and the demo on this page is synthetic.</p>
   </section>
 
   <div class="case-next">
@@ -307,6 +324,7 @@
   </footer>
 
   <script src="pipeline-demo.js"></script>
+  <script src="shots.js"></script>
 </body>
 
 </html>
