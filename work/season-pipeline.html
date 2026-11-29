@@ -86,7 +86,7 @@
   <header class="case-hero">
     <div class="kicker">THE WORK · A SEASON-AGGREGATION PIPELINE</div>
     <h1 class="case-title">Turning a season of half-hour carbon flux maps into one total per plot</h1>
-    <p class="case-lede">This fall I led a four-person team in an Applied AI course, with industry partners who are leaders in their respective fields. They had carbon flux maps from field trials, one every half hour, all season. They didn't have an easy way to see how much carbon each plot took up over the season. We built the software that does that.</p>
+    <p class="case-lede">This fall I led a four-person team in an Applied AI course, working with industry partners who are leaders in their respective fields. Our partners had carbon flux maps from their field trials (one every half hour for the whole season) but no easy way to see how much carbon each plot took up over the season, so we built the software that does that.</p>
     <div class="case-figs">
       <div class="case-fig"><b>~2 min</b><span>a full season, end to end, on a Raspberry Pi 5</span></div>
       <div class="case-fig"><b>r = 0.986</b><span>per-plot agreement with the reference maps</span></div>
@@ -99,7 +99,7 @@
     <div class="case-col">
       <h2 class="case-h2">The problem</h2>
       <p>Our partners measure carbon (and water) flux over field trials. Each day comes as a file of 48 half-hour map layers on a 3 meter grid, and every pixel has a quality grade from 0 to 5. A season is more than 100 days of that. The plots are small rectangles spread across a big field.</p>
-      <p>The question they care about is simpler. How much carbon did each plot take up over the whole season, and does one group of plots differ from another? Answering it by hand meant stitching thousands of layers together, and two people could do it two different ways.</p>
+      <p>The question they care about is simpler than the data. How much carbon did each plot take up over the whole season, and does one group of plots differ from another? Answering that by hand meant stitching thousands of layers together, and two people could do it two different ways.</p>
       <p>So we wrote one way to do it in code, with tests that show it gives the same answer every time.</p>
     </div>
   </section>
@@ -249,7 +249,7 @@
     <div class="case-col">
       <h2 class="case-h2">Built with AI-assisted development</h2>
       <p>We built this software with AI-assisted development. (The point of the course was to use AI as much as possible.) AI coding tools wrote a lot of the code, which let four people deliver a full pipeline and app in one semester. It also meant we had to check the work carefully.</p>
-      <p>A crash is easy to catch. The mistakes that worried us were code that ran fine and returned a reasonable-looking number that was wrong. We kept a list of every error the AI tools made and how we caught it. There were 11.</p>
+      <p>A crash is easy to catch. What worried us more was code that ran fine and returned a reasonable-looking number that was wrong, so we kept a list of every error the AI tools made and how we caught it. There were 11.</p>
       <p>So every change has to pass a strict check before it goes in:</p>
       <div class="sp-gate">
         <b>Every change must pass:</b><br>
@@ -289,7 +289,7 @@
   </section>
 
   <section class="case-honest">
-    <p><strong>About this page.</strong> This was a team project. I led a team of four. We built the software with AI-assisted development and checked it ourselves. The partners aren't named here because the data is theirs, and everything in the demo on this page is synthetic.</p>
+    <p><strong>About this page.</strong> This was a team project, and I led our team of four. We built the software with AI-assisted development and checked it ourselves. Our partners aren't named here because the data is theirs, and everything in the demo on this page is synthetic.</p>
   </section>
 
   <div class="case-next">

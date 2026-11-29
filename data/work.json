@@ -1,11 +1,11 @@
 {
   "title": "BY DESIGN: THE WORK",
   "tag": "SELECTED WORK",
-  "intro": "A lot of my recent work was born out of necessity: tools that let our team do more with the resources we have (and sometimes with less). The first four have demos you can try.",
+  "intro": "What I like to do is make systems more efficient. I did that at NetJets and Tango Mike Aviation, and now I'm doing the same thing at PROTO. A lot of this work was born out of necessity, so that our team can do more with the resources we have (or in some cases with less). The first four projects have real screenshots and demos inside.",
   "tiles": [
     {
       "title": "PROTO ROBOTICS",
-      "desc": "A robotics kit a first-time teacher can get working the first time. I lead our PCB, software and mechanical leads in making it one product. Explore the brain port by port.",
+      "desc": "A robotics kit with a six-lesson course for elementary and middle school. I lead the team, and our PCB, software and mechanical leads each build their piece of it.",
       "image": "img/proto-team-2026.jpg",
       "alt": "The PROTO Robotics team",
       "variant": "featured",
@@ -18,7 +18,7 @@
     },
     {
       "title": "PROTO CONNECT",
-      "desc": "The system our team runs on: inventory, finance, tasks and communications, with Raspberry Pi kiosks. Screenshots of the real thing inside.",
+      "desc": "The system our team runs on for inventory, finance, tasks and communications, with Raspberry Pi kiosks in our lab. Real screenshots inside.",
       "image": "img/work-kiosk-demo.jpg",
       "alt": "The PROTO inventory kiosk lock screen",
       "href": "work/proto-connect.html",
@@ -26,14 +26,14 @@
     },
     {
       "title": "SEASON FLUX PIPELINE",
-      "desc": "A class project with industry partners. Our team built software that turns a season of half-hour carbon flux maps into one total per plot.",
+      "desc": "A class project with industry partners, where our team of four built software that turns a season of half-hour carbon flux maps into one total per plot.",
       "image": "img/work-season-map.jpg",
       "alt": "A synthetic carbon flux map from the pipeline demo",
       "href": "work/season-pipeline.html"
     },
     {
       "title": "HOW I BUILD WITH AI",
-      "desc": "The rules and tests I use for AI-assisted development, running on one Raspberry Pi 5.",
+      "desc": "How I use AI-assisted development, and the tests and rules every change has to pass before it ships.",
       "image": "img/work-mission-flow.jpg",
       "alt": "Diagram of a change going from request to live",
       "href": "work/how-i-build.html",
