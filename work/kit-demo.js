@@ -1,4 +1,4 @@
-// Brain explorer for systems/proto-kit.html.
+// Brain explorer for work/proto-kit.html.
 // Every part on the drawing is a real <button>; pressing one fills the panel
 // beside it. Text is set with textContent only, nothing here is markup.
 (function () {

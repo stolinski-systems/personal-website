@@ -41,7 +41,6 @@
   <nav class="nav">
     <a href="#top" class="nav-logo">PS<span>.</span></a>
     <div class="nav-links">
-      <a href="#systems">SYSTEMS</a>
       <a href="#work">WORK</a>
       <a href="#flight">FLIGHT LOG</a>
       <a href="#proto">PROTO</a>
@@ -123,42 +122,6 @@
   </section>
   <!-- kpis:end -->
 
-  <!-- SYSTEMS (hand-authored: the case studies in systems/) -->
-  <section id="systems" class="section section-light">
-    <div class="section-head">
-      <h2 class="section-title">BUILT OUT OF NECESSITY</h2>
-      <div class="section-tag">CASE STUDIES</div>
-    </div>
-    <p class="section-intro">A lot of my recent work was born out of necessity. PROTO is a student team with no operations staff and no IT department, so I build tools that make us more efficient. They let us do more with the resources we have (and sometimes with less). These four pages show the work, with demos you can try.</p>
-    <div class="sys-grid">
-      <a class="sys-card sys-card-lead" href="systems/proto-connect.html">
-        <div class="sys-kicker">OPERATIONS · INVENTORY · KIOSKS</div>
-        <div class="sys-title">PROTO Connect and the kiosks</div>
-        <p class="sys-text">The system our team runs on. It replaced five separate tools and covers inventory, finance, tasks and communications, with Raspberry Pi kiosks and a 3D printer farm. You can try the kiosk.</p>
-        <div class="sys-figs"><span><b>5 → 1</b> systems</span><span><b>204</b> tables</span><span><b>7</b> Pi roles</span></div>
-        <span class="sys-link">Read the case study →</span>
-      </a>
-      <a class="sys-card" href="systems/proto-kit.html">
-        <div class="sys-kicker">PRODUCT · HARDWARE · CLASSROOM</div>
-        <div class="sys-title">The PROTO kit</div>
-        <p class="sys-text">A robotics kit a first-time teacher can get working the first time. I lead our PCB, software and mechanical leads in making it one product. You can explore the brain port by port.</p>
-        <span class="sys-link">Read the case study →</span>
-      </a>
-      <a class="sys-card" href="systems/season-pipeline.html">
-        <div class="sys-kicker">DATA · TEST · INDUSTRY PROJECT</div>
-        <div class="sys-title">The season pipeline</div>
-        <p class="sys-text">A class project with industry partners. Our team built software that turns a season of half-hour carbon flux maps into one total per plot.</p>
-        <span class="sys-link">Read the case study →</span>
-      </a>
-      <a class="sys-card" href="systems/how-i-build.html">
-        <div class="sys-kicker">METHOD · AI-ASSISTED · TESTING</div>
-        <div class="sys-title">How I build</div>
-        <p class="sys-text">I build software with AI-assisted development, and I say so. This page shows the rules and tests I use to make sure what ships is right.</p>
-        <span class="sys-link">Read the case study →</span>
-      </a>
-    </div>
-  </section>
-
   <!-- WORK -->
   <!-- work:begin (generated from data/work.json — run `node tools/apply-content.js`; do not hand-edit) -->
   <section id="work" class="section section-white">
@@ -166,26 +129,66 @@
       <h2 class="section-title">BY DESIGN: THE WORK</h2>
       <div class="section-tag">SELECTED WORK</div>
     </div>
-    <p class="section-intro">From web platforms to hardware systems: projects that merge creativity, discipline, and measurable impact.</p>
+    <p class="section-intro">A lot of my recent work was born out of necessity: tools that let our team do more with the resources we have (and sometimes with less). The first four have demos you can try.</p>
 
     <div class="work-grid">
-      <a href="systems/proto-kit.html" class="tile tile-featured">
+      <a href="work/proto-kit.html" class="tile tile-featured">
         <img src="img/proto-team-2026.jpg" alt="The PROTO Robotics team">
         <div class="tile-shade"></div>
         <div class="tile-caption">
           <div class="tile-title">PROTO ROBOTICS</div>
-          <div class="tile-desc">Making real engineering feel like an adventure for kids: a LEGO-compatible robotics kit on our own RP2040 controller board, block coding that becomes real Python, and a curriculum heading into its first classroom pilot.</div>
+          <div class="tile-desc">A robotics kit a first-time teacher can get working the first time. I lead our PCB, software and mechanical leads in making it one product. Explore the brain port by port.</div>
           <div class="tile-chips"><span class="mono-chip">ROBOTICS KITS</span><span class="mono-chip">EMBEDDED</span><span class="mono-chip">CURRICULUM</span></div>
         </div>
       </a>
-      <a href="systems/proto-connect.html" class="tile">
-        <img src="img/teammanager.jpg" alt="PROTO Connect" loading="lazy">
+      <a href="work/proto-connect.html" class="tile">
+        <img src="img/work-kiosk-demo.jpg" alt="The PROTO inventory kiosk screen showing a scanned robot kit" style="object-position:50% 0%" loading="lazy">
         <div class="tile-shade"></div>
         <div class="tile-caption">
           <div class="tile-title">PROTO CONNECT</div>
-          <div class="tile-desc">Our operations platform and Raspberry Pi kiosks: serialized inventory, checkouts, time clock and a printer farm. Try the kiosk.</div>
+          <div class="tile-desc">The system our team runs on: inventory, finance, tasks and communications, with Raspberry Pi kiosks. Try the kiosk.</div>
         </div>
       </a>
+      <a href="work/season-pipeline.html" class="tile">
+        <img src="img/work-season-map.jpg" alt="A synthetic carbon flux map from the pipeline demo" loading="lazy">
+        <div class="tile-shade"></div>
+        <div class="tile-caption">
+          <div class="tile-title">SEASON FLUX PIPELINE</div>
+          <div class="tile-desc">A class project with industry partners. Our team built software that turns a season of half-hour carbon flux maps into one total per plot.</div>
+        </div>
+      </a>
+      <a href="work/how-i-build.html" class="tile">
+        <img src="img/work-mission-flow.jpg" alt="Diagram of a change going from request to live" style="object-position:50% 0%" loading="lazy">
+        <div class="tile-shade"></div>
+        <div class="tile-caption">
+          <div class="tile-title">HOW I BUILD WITH AI</div>
+          <div class="tile-desc">The rules and tests I use for AI-assisted development, running on one Raspberry Pi 5.</div>
+        </div>
+      </a>
+      <div class="tile">
+        <img src="img/aircraft-sales.jpg" alt="Aircraft sales website" loading="lazy">
+        <div class="tile-shade"></div>
+        <div class="tile-caption">
+          <div class="tile-title">TANGO MIKE AVIATION</div>
+          <div class="tile-desc">Director of Flight Technical Programs at an Omaha brokerage: aircraft sales, acquisitions and technical management.</div>
+        </div>
+      </div>
+      <div class="tile">
+        <img src="img/g1000-blocker.jpg" alt="G1000 panel blocker CAD model" loading="lazy">
+        <div class="tile-shade"></div>
+        <div class="tile-caption">
+          <div class="tile-title">G1000 PANEL BLOCKER</div>
+          <div class="tile-desc">3D-printed partial-panel training device for the Garmin G1000. Jul 2026.</div>
+        </div>
+      </div>
+      <div class="tile">
+        <img src="img/carb.png" alt="3D printed carburetor" loading="lazy">
+        <div class="tile-shade"></div>
+        <div class="tile-caption">
+          <div class="tile-title">3D-PRINTED CARBURETOR</div>
+          <div class="tile-desc">Functional prototype for teaching &amp; R&amp;D. Nov 2024.</div>
+        </div>
+      </div>
       <div class="tile">
         <img src="img/flightfitters.jpg" alt="FlightFitters" loading="lazy">
         <div class="tile-shade"></div>
@@ -200,38 +203,6 @@
         <div class="tile-caption">
           <div class="tile-title">PHOTOGRAMMETRY</div>
           <div class="tile-desc">Neighborhood-scale 3D mapping with LiDAR workflows.</div>
-        </div>
-      </div>
-      <div class="tile">
-        <img src="img/aircraft-sales.jpg" alt="Aircraft sales website" loading="lazy">
-        <div class="tile-shade"></div>
-        <div class="tile-caption">
-          <div class="tile-title">TANGO MIKE AVIATION</div>
-          <div class="tile-desc">Director of Flight Technical Programs at an Omaha brokerage: aircraft sales, acquisitions and technical management.</div>
-        </div>
-      </div>
-      <div class="tile">
-        <img src="img/carb.png" alt="3D printed carburetor" loading="lazy">
-        <div class="tile-shade"></div>
-        <div class="tile-caption">
-          <div class="tile-title">3D-PRINTED CARBURETOR</div>
-          <div class="tile-desc">Functional prototype for teaching &amp; R&amp;D. Nov 2024.</div>
-        </div>
-      </div>
-      <div class="tile">
-        <img src="img/g1000-blocker.jpg" alt="G1000 panel blocker CAD model" loading="lazy">
-        <div class="tile-shade"></div>
-        <div class="tile-caption">
-          <div class="tile-title">G1000 PANEL BLOCKER</div>
-          <div class="tile-desc">3D-printed partial-panel training device for the Garmin G1000. Jul 2026.</div>
-        </div>
-      </div>
-      <div class="tile tile-wide">
-        <img src="img/proto-kids.jpg" alt="Kids building with PROTO kits" style="object-position:50% 35%" loading="lazy">
-        <div class="tile-shade"></div>
-        <div class="tile-caption">
-          <div class="tile-title">THE PROTO PLATFORM</div>
-          <div class="tile-desc">Learning platform, e-commerce &amp; fulfillment, and PROTO Connect ops. A full stack built in-house.</div>
         </div>
       </div>
     </div>

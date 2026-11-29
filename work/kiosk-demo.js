@@ -1,4 +1,4 @@
-// Kiosk checkout demo for systems/proto-connect.html.
+// Kiosk checkout demo for work/proto-connect.html.
 // Scripted, no network: every word on the device is copied from the real
 // kiosk software's labels and confirmation lines; the person and kit are
 // fictional. The log beside the device shows what PROTO Connect records.

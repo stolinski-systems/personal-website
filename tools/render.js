@@ -120,9 +120,9 @@ function checkHref(problems, at, value, postIds, { optional = false } = {}) {
   }
   if (/^https:\/\/[^\s"']+$/.test(value)) return;
   if (/^index\.html(#[a-z0-9-]+)?$/.test(value)) return;
-  // Case studies are hand-authored pages under systems/ (not generated here).
-  if (/^systems\/[a-z0-9-]+\.html$/.test(value)) return;
-  problems.push(`${at} must be https://…, journal.html#<post-id>, index.html#<anchor>, or systems/<page>.html, got ${JSON.stringify(value)}`);
+  // Project pages are hand-authored under work/ (not generated here).
+  if (/^work\/[a-z0-9-]+\.html$/.test(value)) return;
+  problems.push(`${at} must be https://…, journal.html#<post-id>, index.html#<anchor>, or work/<page>.html, got ${JSON.stringify(value)}`);
 }
 
 function checkSectionChrome(problems, data, name) {

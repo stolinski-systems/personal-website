@@ -1,4 +1,4 @@
-// Mission feed demo for systems/how-i-build.html.
+// Mission feed demo for work/how-i-build.html.
 // Scripted, no network, invented data. The repositories, requests, files and
 // test names are made up; the order of the steps and the rules (draft before
 // code, risk label, approve, test gate, ship or halt, one-tap revert) are the

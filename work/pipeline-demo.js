@@ -1,4 +1,4 @@
-// Season build demo for systems/season-pipeline.html.
+// Season build demo for work/season-pipeline.html.
 //
 // Everything drawn here is synthetic. A made-up 120 m field is generated
 // in the browser from a seeded hash when the page loads: no partner data,
