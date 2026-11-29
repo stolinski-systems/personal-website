@@ -179,6 +179,16 @@
         <li><b>Brain</b><span>Press A. The program starts.</span></li>
         <li class="end"><b>Robot moves</b><span>The robot drives.</span></li>
       </ol>
+      <p style="margin-top:36px">These are screenshots of PROTO Learn, the app our students use. Pick a screen, or click the picture to go to the next one.</p>
+      <div class="shots" data-shots>
+        <div class="shots-tabs" role="tablist" aria-label="PROTO Learn screens">
+          <button type="button" role="tab" aria-selected="true" data-src="media/learn-1-home.jpg" data-cap="The home screen, where a student starts the first mission.">1. Home</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/learn-2-course.jpg" data-cap="The course page. Mission 1 is the kit and one motor, and Mission 2 is building a robot that drives.">2. The course</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/learn-3-lesson.jpg" data-cap="A lesson is a list of short steps: explore, build, practice on screen, and then code the real robot.">3. A lesson</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/learn-4-code.jpg" data-cap="A sandbox step. The student snaps three blocks together and presses Run, and the car on screen drives out to the star and back.">4. Code it</button>
+        </div>
+        <figure class="shots-frame"><img src="media/learn-1-home.jpg" alt="The home screen, where a student starts the first mission." loading="lazy" width="1600" height="1112"><figcaption>The home screen, where a student starts the first mission.</figcaption></figure>
+      </div>
       <div class="case-facts" style="margin-top:36px">
         <div class="case-fact"><b>Upload is just a file</b><span>The brain shows up as a USB drive, so sending a program is the same as copying a file and there is no driver to install on a school laptop. On an iPad, our iOS app does the sending.</span></div>
         <div class="case-fact"><b>Practice works offline</b><span>A sandbox runs the student's Python in the browser with no robot and no internet, so a lesson doesn't depend on the school's Wi-Fi.</span></div>
@@ -192,13 +202,24 @@
     <div class="case-wide case-split">
       <div>
         <h2 class="case-h2">Build instructions that run on a school iPad</h2>
-        <p>Classroom tablets are usually older, and most 3D viewers expect a new one, so we built our own step-by-step 3D build viewer for a school iPad running on battery. It is about 18 KB of JavaScript with no 3D library, it asks for the low-power GPU, and it only draws when something changes.</p>
+        <p>Classroom tablets are usually older, and most 3D viewers expect a new one, so we built our own step-by-step 3D build viewer for a school iPad running on battery. It is about 31 KB of JavaScript (11 KB compressed) with no 3D library, it asks for the low-power GPU, and it only draws when something changes.</p>
         <p>The tool works out which direction each part should slide in from by casting rays from about 1,500 points on the part, so a piece always comes in from a side you can reach. It finds the build order by taking the finished model apart and reversing the steps.</p>
         <p class="case-note">The animation is a tractor from the same kit, assembled the way the viewer shows it.</p>
       </div>
       <div>
         <video class="kit-video" src="media/kit-tractor-assembly.mp4" poster="media/kit-tractor-poster.jpg" muted playsinline controls loop preload="metadata" width="800" height="600" aria-label="Animation of a tractor model being assembled step by step from kit parts"></video>
         <p class="case-demo-caption">We chose a LEGO-compatible building system because of how versatile it is. The same kit builds a car, a crane or a tractor.</p>
+      </div>
+    </div>
+    <div class="case-wide" style="margin-top:44px">
+      <p>And this is the viewer inside a lesson, on the two-wheel robot build.</p>
+      <div class="shots" data-shots>
+        <div class="shots-tabs" role="tablist" aria-label="Build viewer steps">
+          <button type="button" role="tab" aria-selected="true" data-src="media/viewer-1.jpg" data-cap="Step 1 of 62. Each step shows the new parts and where they go.">Step 1</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/viewer-2.jpg" data-cap="Step 10. The parts that are already on are faded so the new ones stand out.">Step 10</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/viewer-3.jpg" data-cap="Step 38. The motor block is built on its own first and then goes on as one piece.">Step 38</button>
+        </div>
+        <figure class="shots-frame"><img src="media/viewer-1.jpg" alt="Step 1 of 62. Each step shows the new parts and where they go." loading="lazy" width="1600" height="1112"><figcaption>Step 1 of 62. Each step shows the new parts and where they go.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -246,7 +267,7 @@
           <tr><td>Building pieces per kit</td><td class="num">824</td><td><span class="case-tag">MEASURED</span></td></tr>
           <tr><td>Kinds of building piece</td><td class="num">105</td><td><span class="case-tag">MEASURED</span></td></tr>
           <tr><td>Base robot: parts / build steps</td><td class="num">132 / 46</td><td><span class="case-tag">MEASURED</span></td></tr>
-          <tr><td>3D build viewer, JavaScript</td><td class="num">~18 KB</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>3D build viewer, JavaScript</td><td class="num">~31 KB</td><td><span class="case-tag">MEASURED</span></td></tr>
           <tr><td>Building parts per kit at retail prices (Oct 31, 2026)</td><td class="num">~$84</td><td><span class="case-tag">ESTIMATE</span></td></tr>
         </tbody>
       </table>
@@ -272,6 +293,7 @@
   </footer>
 
   <script src="kit-demo.js"></script>
+  <script src="shots.js"></script>
 </body>
 
 </html>
