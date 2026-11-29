@@ -9,7 +9,7 @@
       "image": "img/proto-team-2026.jpg",
       "alt": "The PROTO Robotics team",
       "variant": "featured",
-      "href": "journal.html#proto",
+      "href": "systems/proto-kit.html",
       "chips": [
         "ROBOTICS KITS",
         "EMBEDDED",
@@ -18,10 +18,10 @@
     },
     {
       "title": "PROTO CONNECT",
-      "desc": "Internal ops platform: inventory, work orders, kit management.",
+      "desc": "Our operations platform and Raspberry Pi kiosks: serialized inventory, checkouts, time clock and a printer farm. Try the kiosk.",
       "image": "img/teammanager.jpg",
       "alt": "PROTO Connect",
-      "href": "journal.html#proto"
+      "href": "systems/proto-connect.html"
     },
     {
       "title": "FLIGHTFITTERS",

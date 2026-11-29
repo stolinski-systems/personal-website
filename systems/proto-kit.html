@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The PROTO Kit · Patrick Stolinski</title>
+  <meta name="description"
+    content="How I lead a student team turning a classroom problem into one product: an affordable robotics kit a first-time teacher can get working the first time.">
+  <meta property="og:title" content="The PROTO Kit · Patrick Stolinski">
+  <meta property="og:description" content="A custom brain, drag-and-drop code that becomes real Python, and build instructions made for old school iPads. One kit, one product, one classroom at a time.">
+  <meta property="og:image" content="https://patrickstolinski.com/img/proto-pcb.jpg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+  <style>
+    /* The brain explorer. The SVG draws the housing and is decorative; the
+       clickable parts are real <button>s laid over it in percentages of the
+       same 400 x 400 grid, so keyboard, touch and screen readers get native
+       behaviour and the whole thing scales down to a phone. */
+    .b-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: 28px; }
+    .b-stage { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 0 auto; }
+    .b-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .b-part { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; padding: 0; border: 2px solid var(--navy-ink); border-radius: 6px; font: 600 clamp(10px, 2.6vw, 13px) var(--font-mono); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+    .b-part:hover { transform: translate(-50%, -50%) scale(1.06); }
+    .b-part:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; z-index: 2; }
+    .b-part[aria-pressed="true"] { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--blue); z-index: 2; }
+    .b-motor { background: var(--navy-ink); color: #fff; }
+    .b-sensor { background: #fff; color: var(--navy-ink); border-style: dashed; }
+    .b-key { background: #f4f7fb; color: var(--navy-ink); border-radius: 9px; font-family: var(--font-display); font-weight: 800; font-size: clamp(12px, 3vw, 16px); }
+    .b-key.start { background: var(--sky); }
+    .b-inside { background: rgba(255,255,255,.35); color: var(--navy-ink); border: 2px dotted var(--navy-ink); font-size: clamp(9px, 2.2vw, 11px); line-height: 1.15; text-align: center; }
+    .b-io { background: #fff; color: var(--navy-ink); font-size: clamp(9px, 2.2vw, 11px); }
+    .b-leds { background: rgba(255,255,255,.35); border: 2px solid transparent; display: flex; gap: 14%; justify-content: center; }
+    .b-leds i { width: clamp(9px, 2.4vw, 13px); aspect-ratio: 1; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 8px #3ddc84; border: 1.5px solid var(--navy-ink); }
+    .b-leds i + i { background: #ffb340; box-shadow: 0 0 8px #ffb340; }
+    .b-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px auto 0; max-width: 480px; font: 500 12px var(--font-mono); color: var(--muted-on-white); justify-content: center; }
+    .b-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .b-legend i { width: 16px; height: 11px; border: 2px solid var(--navy-ink); border-radius: 3px; }
+    .b-legend .m { background: var(--navy-ink); }
+    .b-legend .s { background: #fff; border-style: dashed; }
+    .b-legend .in { border-style: dotted; }
+    .b-panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; min-height: 260px; }
+    .b-panel .b-tag { display: inline-block; font: 500 11px var(--font-mono); letter-spacing: .08em; padding: 3px 9px; border-radius: 99px; background: var(--navy-ink); color: #fff; }
+    .b-panel h3 { font: 800 24px/1.2 var(--font-display); color: var(--navy-ink); margin: 12px 0 10px; }
+    .b-panel p { font-size: 16px !important; }
+    .b-call { border-left: 3px solid var(--sky); padding: 4px 0 4px 14px; margin-top: 6px; }
+    .b-call b { display: block; font: 600 11px var(--font-mono); letter-spacing: .08em; color: var(--muted-on-white); margin-bottom: 4px; }
+
+    /* Code path strip: wraps to two rows on a phone, never scrolls sideways */
+    .path { list-style: none; padding: 0 !important; margin: 28px 0 0 !important; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: step; }
+    .path li { position: relative; margin: 0 !important; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 14px 14px; }
+    .path li::before { counter-increment: step; content: counter(step); font: 600 11px var(--font-mono); color: var(--muted-on-white); }
+    .path li:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translate(50%, -50%); color: var(--navy-ink); font: 700 16px var(--font-display); z-index: 1; }
+    .path b { display: block; font: 800 18px var(--font-display); color: var(--navy-ink); margin: 4px 0 4px; }
+    .path span { display: block; font-size: 14px; line-height: 1.45; color: var(--body-on-white); }
+    .path li.end { background: var(--navy-ink); border-color: var(--navy-ink); }
+    .path li.end b, .path li.end span, .path li.end::before { color: #fff; }
+    .path code { font: 500 13px var(--font-mono); }
+
+    .kit-video { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--border); background: #e6e7e6; }
+    .kit-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-top: 24px; }
+    .kit-photos figure { margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .kit-photos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .kit-photos figcaption { padding: 12px 14px 14px; font-size: 14px; line-height: 1.5; color: var(--body-on-white); }
+    .kit-photos figcaption b { display: block; font: 700 15px var(--font-display); color: var(--navy-ink); margin-bottom: 2px; }
+
+    @media (max-width: 900px) {
+      .b-wrap { grid-template-columns: 1fr; }
+      .path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .path li:not(:last-child)::after { display: none; }
+      .path li.end { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .b-part { transition: none; } .b-part:hover { transform: translate(-50%, -50%); } }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a href="../index.html#top" class="nav-logo">PS<span>.</span></a>
+    <div class="nav-links">
+      <a href="../index.html#systems">SYSTEMS</a>
+      <a href="../index.html#work">WORK</a>
+      <a href="../index.html#flight">FLIGHT LOG</a>
+      <a href="../index.html#contact" class="nav-cta">CONTACT</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="kicker">CASE STUDY · THE PROTO KIT</div>
+    <h1 class="case-title">Leading a team to turn a classroom problem into one product.</h1>
+    <p class="case-lede">Schools want to teach engineering. Most can't afford the kits, and most teachers have never been taught it themselves. PROTO's answer is a robotics kit a first-time teacher can get working the first time. I lead the engineering that turns our board, our app and our parts into that one kit.</p>
+    <div class="case-figs">
+      <div class="case-fig"><b>8</b><span>ports on the brain: four for motors, four for sensors</span></div>
+      <div class="case-fig"><b>824</b><span>building pieces in every kit, of 105 kinds</span></div>
+      <div class="case-fig"><b>46</b><span>build steps for the 132-part base robot</span></div>
+      <div class="case-fig"><b>Feb 2027</b><span>first classroom pilot, a third grade on iPads</span></div>
+    </div>
+  </header>
+
+  <section class="case-body">
+    <div class="case-col">
+      <h2 class="case-h2">Why it had to exist</h2>
+      <p>STEM kits that schools can actually afford are rare. LEGO Education discontinued Spike Prime, the kit a lot of classrooms relied on, and replaced it with something pricier. That leaves a gap right where most schools sit.</p>
+      <p>Price is only half of it. The other half is the teacher. Most teachers don't feel qualified to teach engineering, and why would they? Nobody trained them to. A kit that needs an expert in the room won't get used, however good it is.</p>
+      <p>So the bar we set isn't "a cool robot." It's this: a teacher who has never done this before opens the box, follows the lesson, and the robot moves. The first time. Everything on this page is in service of that one moment.</p>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-wide">
+      <h2 class="case-h2">Meet the brain</h2>
+      <p>Every PROTO robot runs on one brain: a custom board our PCB lead designed around an RP2040 microcontroller, running CircuitPython, inside a housing we 3D print ourselves. Tap any part to see what it does and the call we made about it.</p>
+      <div class="b-wrap">
+        <div>
+          <div class="b-stage" id="brain">
+            <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+              <rect x="50" y="50" width="300" height="300" rx="26" fill="#87ceeb" stroke="#0d1c36" stroke-width="3" />
+              <rect x="62" y="62" width="276" height="276" rx="18" fill="none" stroke="#0d1c36" stroke-opacity=".18" stroke-width="2" />
+              <g fill="#0d1c36" fill-opacity=".22">
+                <circle cx="78" cy="78" r="8" /><circle cx="322" cy="78" r="8" /><circle cx="78" cy="322" r="8" /><circle cx="322" cy="322" r="8" />
+              </g>
+              <text x="200" y="112" text-anchor="middle" font-family="Quicksand, sans-serif" font-weight="700" font-size="26" fill="#0d1c36" fill-opacity=".55">proto</text>
+              <text x="200" y="322" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#0d1c36" fill-opacity=".55">88 × 88 × 24 mm</text>
+            </svg>
+            <!-- Motor ports 0 to 3 -->
+            <button class="b-part b-motor" data-part="m0" style="left:12.5%;top:32.5%;width:10%;height:14%" aria-pressed="false" aria-label="Port 0, motor port">0</button>
+            <button class="b-part b-motor" data-part="m1" style="left:12.5%;top:50%;width:10%;height:14%" aria-pressed="false" aria-label="Port 1, motor port">1</button>
+            <button class="b-part b-motor" data-part="m2" style="left:50%;top:87.5%;width:14%;height:10%" aria-pressed="false" aria-label="Port 2, motor port">2</button>
+            <button class="b-part b-motor" data-part="m3" style="left:67.5%;top:87.5%;width:14%;height:10%" aria-pressed="false" aria-label="Port 3, motor port">3</button>
+            <!-- Sensor ports 4 to 7 -->
+            <button class="b-part b-sensor" data-part="s4" style="left:87.5%;top:67.5%;width:10%;height:14%" aria-pressed="false" aria-label="Port 4, sensor port">4</button>
+            <button class="b-part b-sensor" data-part="s5" style="left:87.5%;top:50%;width:10%;height:14%" aria-pressed="false" aria-label="Port 5, sensor port">5</button>
+            <button class="b-part b-sensor" data-part="s6" style="left:50%;top:12.5%;width:14%;height:10%" aria-pressed="false" aria-label="Port 6, sensor port">6</button>
+            <button class="b-part b-sensor" data-part="s7" style="left:32.5%;top:12.5%;width:14%;height:10%" aria-pressed="false" aria-label="Port 7, sensor port">7</button>
+            <!-- Buttons A to D -->
+            <button class="b-part b-key start" data-part="ka" style="left:61%;top:37.5%;width:10.5%;height:10.5%" aria-pressed="false" aria-label="Button A, the start button">A</button>
+            <button class="b-part b-key" data-part="kb" style="left:61%;top:50%;width:10.5%;height:10.5%" aria-pressed="false" aria-label="Button B">B</button>
+            <button class="b-part b-key" data-part="kc" style="left:73.5%;top:37.5%;width:10.5%;height:10.5%" aria-pressed="false" aria-label="Button C">C</button>
+            <button class="b-part b-key" data-part="kd" style="left:73.5%;top:50%;width:10.5%;height:10.5%" aria-pressed="false" aria-label="Button D">D</button>
+            <!-- Lights, chips inside, USB, power -->
+            <button class="b-part b-leds" data-part="leds" style="left:67.25%;top:66%;width:19%;height:8%" aria-pressed="false" aria-label="Status lights L1 and L2"><i></i><i></i></button>
+            <button class="b-part b-inside" data-part="mcu" style="left:36%;top:41%;width:16%;height:16%" aria-pressed="false" aria-label="Inside: the RP2040 microcontroller">RP2040<br>inside</button>
+            <button class="b-part b-inside" data-part="drv" style="left:37.5%;top:66%;width:23%;height:9%" aria-pressed="false" aria-label="Inside: two motor driver chips">motor drivers</button>
+            <button class="b-part b-io" data-part="usb" style="left:32.5%;top:87.5%;width:12%;height:7%" aria-pressed="false" aria-label="USB port">USB</button>
+            <button class="b-part b-io" data-part="pwr" style="left:12.5%;top:67.5%;width:10%;height:10%;border-radius:50%" aria-pressed="false" aria-label="Battery input">PWR</button>
+          </div>
+          <div class="b-legend" aria-hidden="true">
+            <span><i class="m"></i>motor port</span>
+            <span><i class="s"></i>sensor port</span>
+            <span><i class="in"></i>inside the case</span>
+          </div>
+        </div>
+        <div class="b-panel" id="bpanel" aria-live="polite">
+          <span class="b-tag" id="btag">THE BRAIN</span>
+          <h3 id="btitle">Pick a part</h3>
+          <p id="bbody">Ports, buttons, lights, the USB port, and two chips you'd normally never see. Each one is here because of something that happened in a classroom or on a test bench.</p>
+          <div class="b-call" id="bcallwrap" hidden><b>THE DESIGN CALL</b><p id="bcall" style="margin:0"></p></div>
+        </div>
+      </div>
+      <p class="case-note" style="margin-top:16px">A simplified drawing, not to scale. Port positions on the real housing differ.</p>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-wide">
+      <h2 class="case-h2">From blocks to a moving robot</h2>
+      <div class="case-col" style="margin:0">
+        <p>Students code with drag-and-drop blocks. The blocks aren't a toy language, though. They write real Python, and a student can open the code view and see exactly what their blocks became. That's the bridge we care about: start with blocks, see the real thing underneath, and grow into it.</p>
+      </div>
+      <ol class="path" aria-label="The path from a student's blocks to a moving robot">
+        <li><b>Blocks</b><span>Drag, drop, snap. No typing for a first lesson.</span></li>
+        <li><b>Python</b><span>The blocks write real <code>CircuitPython</code>. Students can view it.</span></li>
+        <li><b>USB</b><span>"Send to Brain" writes the file. The brain shows up as a USB drive.</span></li>
+        <li><b>Brain</b><span>Press A. The program starts.</span></li>
+        <li class="end"><b>Robot moves</b><span>The moment the whole kit is built around.</span></li>
+      </ol>
+      <div class="case-facts" style="margin-top:36px">
+        <div class="case-fact"><b>Upload is just a file</b><span>The brain appears as a USB drive, so sending a program is copying a file. No special driver to install on a locked-down school laptop. On iPad, the team's iOS app does the sending.</span></div>
+        <div class="case-fact"><b>Practice works offline</b><span>A sandbox runs the student's Python right in the browser, with no robot and no internet. School Wi-Fi is not something a lesson should depend on.</span></div>
+        <div class="case-fact"><b>Built for old iPads</b><span>Our intro video ships as H.264, not WebP. A 16 MB WebP stuttered on a 7th-gen iPad, and that's the iPad a lot of classrooms still have.</span></div>
+        <div class="case-fact"><b>Public on purpose</b><span>The learning app lives at learn.protorobotics.org. A teacher can look at a lesson before they ever buy anything.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-wide case-split">
+      <div>
+        <h2 class="case-h2">Instructions a school iPad can actually run</h2>
+        <p>Classroom tablets are old, and most 3D viewers assume a new one. So the team built its own 3D step-by-step build viewer, sized for a school iPad on battery. It's about 18 KB of JavaScript with no 3D library, asks for the low-power GPU, and has no render loop: it only draws when something changes.</p>
+        <p>Parts fly into place along directions the tool works out by ray-casting about 1,500 points per part, so each piece comes in from a side you can actually reach. The build order comes from working backwards: figure out how to take each step apart, then reverse it.</p>
+        <p class="case-note">The animation here is a tractor from the same kit, assembled the way the viewer shows it.</p>
+      </div>
+      <div>
+        <video class="kit-video" src="media/kit-tractor-assembly.mp4" poster="media/kit-tractor-poster.jpg" muted playsinline controls loop preload="metadata" width="800" height="600" aria-label="Animation of a tractor model being assembled step by step from kit parts"></video>
+        <p class="case-demo-caption">One kit, many builds. We picked a LEGO-compatible building system for exactly this: the same box makes a car, a crane or a tractor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-wide">
+      <h2 class="case-h2">What's in the box</h2>
+      <p style="max-width:760px">Our mechanical lead owns the CAD for the printed parts. Each one snaps into the same building system as the rest of the kit, so a student never needs a special adapter.</p>
+      <div class="kit-photos">
+        <figure><img src="../img/proto-pcb.jpg" alt="The PROTO brain circuit board, green with a white PROTO logo, sitting in a pink printed housing" loading="lazy" width="1920" height="1440"><figcaption><b>The board</b>Our PCB lead's design, sitting in its printed case.</figcaption></figure>
+        <figure><img src="media/kit-brain.webp" alt="The PROTO brain: a light blue 3D printed square housing with numbered ports and four lettered buttons" loading="lazy" width="1040" height="800"><figcaption><b>The brain</b>Custom board in a printed 88 × 88 × 24 mm housing.</figcaption></figure>
+        <figure><img src="media/kit-motor.webp" alt="An orange 3D printed motor case covered in building-system holes" loading="lazy" width="1040" height="802"><figcaption><b>A motor</b>An N20 gearmotor with an encoder, about 50:1, in a printed case.</figcaption></figure>
+        <figure><img src="media/kit-battery.webp" alt="A light blue 3D printed battery case with a power lead" loading="lazy" width="1040" height="806"><figcaption><b>The battery</b>A 9 to 12 V pack that mounts like any other part.</figcaption></figure>
+        <figure><img src="media/kit-two-wheel-robot.webp" alt="A rendered two-wheel robot built from kit parts with an orange brain, motors and battery" loading="lazy" width="463" height="343"><figcaption><b>The first robot</b>Two wheels, two motors. What a first lesson builds.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-wide">
+      <h2 class="case-h2">How I run it</h2>
+      <p style="max-width:760px">I don't design the board, the app or the CAD. Our PCB lead, our software lead and our mechanical lead do. My job is making those three things one product: deciding what ships together, running the design cycles, and owning the testing that says it's ready.</p>
+      <div class="case-facts">
+        <div class="case-fact"><b>Design cycles, not patches</b><span>A cycle is a full product overhaul: new board revision, box, app, curriculum and instructions together. During verification the cycle is frozen. Nothing new sneaks in while we're testing it.</span></div>
+        <div class="case-fact"><b>Test it cold, inside first</b><span>Before a classroom ever sees it, someone on the team runs a full-integration test: they follow the lesson plan cold, like a teacher would. Classrooms are validation, not where we find the obvious bugs.</span></div>
+        <div class="case-fact"><b>Measured beats datasheet</b><span>The motor datasheet says 440 rpm. Ours measured about 280, so the simulator uses 280. A lesson that promises a distance the robot can't drive is a lesson that fails.</span></div>
+        <div class="case-fact"><b>Take work off the teacher</b><span>Small parts were hard to find in the old box. So the box is being redesigned, around what a teacher has to find and when. Every minute a teacher spends hunting for a pin is a minute not teaching.</span></div>
+        <div class="case-fact"><b>A real classroom, soon</b><span>Our first pilot is a third-grade classroom at an Omaha Catholic school, on iPads, in February 2027. It comes through PROTO's official partnership with the Archdiocese of Omaha.</span></div>
+        <div class="case-fact"><b>A student team, funded</b><span>A 14-person core team inside a student organization of 40+ members, founded in May 2024. Funded by a $70K pre-seed round from Invest Nebraska and others, plus earlier grants.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-col">
+      <h2 class="case-h2">By the numbers</h2>
+      <p>Counted from the team's repositories in November 2026. "Measured" means counted or recorded. "Estimate" is a priced guess, not an invoice.</p>
+      <table class="case-table">
+        <thead><tr><th>What</th><th style="text-align:right">Figure</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Ports on the brain (4 motor, 4 sensor)</td><td class="num">8</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Motor gear reduction</td><td class="num">50.07 : 1</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Motor speed used by the simulator</td><td class="num">~280 rpm</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Firmware throttle cap</td><td class="num">90%</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Building pieces per kit</td><td class="num">824</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Kinds of building piece</td><td class="num">105</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Base robot: parts / build steps</td><td class="num">132 / 46</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>3D build viewer, JavaScript</td><td class="num">~18 KB</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Building parts per kit at retail prices (Oct 31, 2026)</td><td class="num">~$84</td><td><span class="case-tag">ESTIMATE</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="case-honest">
+    <p><strong>What I did, and what I didn't.</strong> I lead the kit's engineering. The PCB, the learning app and the CAD come from teammates I lead: our PCB lead, our software lead and our mechanical lead. My job is turning their work into one product, running the design cycles and the validation testing, and getting it into a classroom. The good ideas on this page are mostly theirs. Making them fit in one box is mine.</p>
+  </section>
+
+  <div class="case-next">
+    <a href="proto-connect.html">← PROTO Connect and the kiosks</a>
+    <a href="season-pipeline.html">Next: the season pipeline →</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-copy">© 2026 Patrick Stolinski</div>
+    <div class="footer-logo">PS<span>.</span></div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/pstolinski" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      <a href="https://github.com/pstolinski" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    </div>
+  </footer>
+
+  <script src="kit-demo.js"></script>
+</body>
+
+</html>

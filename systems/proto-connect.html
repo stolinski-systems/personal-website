@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROTO Connect and the Kiosks · Patrick Stolinski</title>
+  <meta name="description"
+    content="How a student team replaced five disconnected tools with one operations platform and a fleet of Raspberry Pi kiosks for inventory, time and printing.">
+  <meta property="og:title" content="PROTO Connect and the Kiosks · Patrick Stolinski">
+  <meta property="og:description" content="Five tools became one. Serialized inventory, badge-in kiosks and a Pi fleet, built so a small team could do more.">
+  <meta property="og:image" content="https://patrickstolinski.com/img/teammanager.jpg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+  <style>
+    /* The kiosk demo. Inside the device it wears PROTO's own colours
+       (dark chrome, coral for action), because that is what the real
+       screen looks like. Outside it, the page is the site's navy. */
+    .k-bench { display: grid; gap: 14px; }
+    .k-ipad { background: #1b1622; border-radius: 34px; padding: 18px; box-shadow: 0 30px 60px -24px rgba(13,28,54,.55), inset 0 0 0 2px #3b3347; }
+    .k-screen { position: relative; aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; background: #241F2E; font-family: Quicksand, system-ui, sans-serif; color: #F5F2F8; container-type: inline-size; }
+    .k-aur { position: absolute; inset: -20%; background: radial-gradient(40% 40% at 20% 30%, #F2737B88, transparent 70%), radial-gradient(35% 35% at 80% 25%, #6395CF77, transparent 70%), radial-gradient(40% 40% at 60% 85%, #F8BF4155, transparent 70%); filter: blur(10px); }
+    .k-view { position: absolute; inset: 0; display: none; flex-direction: column; padding: 4.5cqw 5cqw; }
+    .k-view.on { display: flex; animation: kfade .35s ease; }
+    @keyframes kfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .k-bar { display: flex; justify-content: space-between; gap: 8px; font: 500 max(10px, 1.7cqw) 'IBM Plex Mono', monospace; color: #cfc6db; letter-spacing: .04em; }
+    .k-big { font-weight: 700; font-size: max(19px, 5.2cqw); line-height: 1.1; }
+    .k-mid { font-weight: 600; font-size: max(13px, 2.6cqw); }
+    .k-sub { color: #cfc6db; }
+    .k-clock { font-weight: 700; font-size: max(34px, 11cqw); line-height: 1; margin-top: auto; }
+    .k-glass { background: #ffffff14; border: 1px solid #ffffff26; border-radius: 16px; padding: 2.2cqw 2.6cqw; }
+    .k-btn { font: 700 max(13px, 2.5cqw) Quicksand, system-ui, sans-serif; min-height: 44px; padding: 1.6cqw 2.4cqw; border-radius: 14px; border: 0; cursor: pointer; color: #241F2E; background: #F5F2F8; text-align: left; }
+    .k-btn.go { background: #E8726E; color: #fff; }
+    .k-btn.ghost { background: #ffffff1a; color: #F5F2F8; border: 1px solid #ffffff33; }
+    .k-btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+    .k-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6cqw; margin-top: auto; }
+    .k-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4cqw; margin-top: auto; }
+    .k-serial { font: 500 max(15px, 3.6cqw) 'IBM Plex Mono', monospace; background: #F5F2F8; color: #241F2E; border-radius: 10px; padding: .8cqw 1.6cqw; display: inline-block; }
+    .k-chip { display: inline-flex; align-items: center; gap: .8cqw; font-weight: 700; font-size: max(12px, 2cqw); padding: .5cqw 1.4cqw; border-radius: 99px; background: #4CAF8233; color: #9ff0c6; }
+    .k-chip i { width: 8px; height: 8px; border-radius: 50%; background: #4CAF82; }
+    .k-receipt { position: absolute; right: 6cqw; bottom: 0; width: 26cqw; min-width: 120px; background: #fff; color: #111; font: 500 max(9px, 1.45cqw)/1.35 'IBM Plex Mono', monospace; padding: 1.6cqw; border-radius: 4px 4px 0 0; transform: translateY(100%); transition: transform 2.4s steps(14); }
+    .k-receipt.out { transform: translateY(8%); }
+    .k-badge { position: absolute; right: 5cqw; bottom: 5cqw; }
+    .k-log { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font: 13px/1.55 'IBM Plex Mono', ui-monospace, monospace; color: var(--body-on-white); min-height: 124px; }
+    .k-log div { display: flex; gap: 10px; }
+    .k-log time { color: var(--muted-on-white); flex: none; }
+    @media (max-width: 600px) { .k-screen { aspect-ratio: 4/5; } .k-ipad { padding: 12px; border-radius: 26px; } }
+    @media (prefers-reduced-motion: reduce) { .k-view.on { animation: none; } .k-receipt { transition: none; } }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a href="../index.html#top" class="nav-logo">PS<span>.</span></a>
+    <div class="nav-links">
+      <a href="../index.html#systems">SYSTEMS</a>
+      <a href="../index.html#work">WORK</a>
+      <a href="../index.html#flight">FLIGHT LOG</a>
+      <a href="../index.html#contact" class="nav-cta">CONTACT</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="kicker">CASE STUDY · PROTO CONNECT AND THE KIOSKS</div>
+    <h1 class="case-title">Five tools became one, so a student team could run like a real shop.</h1>
+    <p class="case-lede">PROTO builds robotics kits with a volunteer team and no operations staff. Every hour someone spent hunting for a kit or rebuilding a spreadsheet was an hour not spent on the product. So I built the operations system myself: one platform, one sign-in, and a fleet of Raspberry Pi kiosks on the shop floor.</p>
+    <div class="case-figs">
+      <div class="case-fig"><b>5 → 1</b><span>legacy systems replaced by one platform</span></div>
+      <div class="case-fig"><b>204</b><span>database tables across 15 schemas</span></div>
+      <div class="case-fig"><b>7</b><span>jobs one Raspberry Pi image can take on</span></div>
+      <div class="case-fig"><b>444</b><span>dated build-log entries, July to November 2026</span></div>
+    </div>
+  </header>
+
+  <section class="case-body">
+    <div class="case-col">
+      <h2 class="case-h2">Why it had to exist</h2>
+      <p>When I started, PROTO ran on three separate small web apps. Each kept its own database. They were stitched together with a shared cookie, and one app read another app's database file directly. The desk phones kept a fourth list of users. Updating a kiosk meant copying files onto it by hand.</p>
+      <p>None of that was anyone's fault. It's what happens when a team grows faster than its tools. But it meant nobody could answer simple questions with confidence. Where is kit 300? Who has it? Is it whole? So I set out to answer those questions once, in one place.</p>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-wide case-split">
+      <div>
+        <h2 class="case-h2">Try the kiosk</h2>
+        <p>This is the checkout flow a teammate walks through at a kiosk in our lab. Tap the badge, pick where to go, scan the kit, take it. The receipt prints and the system records the loan.</p>
+        <p>The buttons and confirmation lines are the real ones from the kiosk software. The person and the kit are made up for this page.</p>
+        <p class="case-note">Every tap target on the real kiosk is at least 64 pixels tall, and no text is smaller than 18 pixels. It gets used standing up, in a hurry, by people carrying robots.</p>
+      </div>
+      <div class="k-bench">
+        <div class="k-ipad">
+          <div class="k-screen" id="kiosk" aria-live="polite">
+            <div class="k-aur"></div>
+            <section class="k-view on" data-v="lock" aria-label="Lock screen">
+              <div class="k-bar"><span>PROTO ROBOTICS · INVENTORY KIOSK</span><span>READY</span></div>
+              <div class="k-clock" id="kclock">9:41 AM</div>
+              <div class="k-mid k-sub" id="kdate">Monday</div>
+              <div class="k-glass" style="margin-top:3cqw;max-width:60%">
+                <div class="k-mid">Tap your badge to sign in</div>
+                <div class="k-sub" style="font-size:max(12px,1.9cqw)">Reader ready</div>
+              </div>
+              <button class="k-btn go k-badge" data-go="tap">Tap badge</button>
+            </section>
+            <section class="k-view" data-v="choose" aria-label="Where to">
+              <div class="k-bar"><span>SIGNED IN · JORDAN LEE</span><span id="cd">5</span></div>
+              <div class="k-big" style="margin-top:3cqw">Where to?</div>
+              <div class="k-grid3">
+                <button class="k-btn go" data-go="inv">Inventory kiosk</button>
+                <button class="k-btn ghost" data-go="connect">PROTO Connect</button>
+                <button class="k-btn ghost" data-go="clock">Clock in / out</button>
+              </div>
+            </section>
+            <section class="k-view" data-v="scan" aria-label="Scan">
+              <div class="k-bar"><span>JORDAN LEE</span><span>SCANNER ON</span></div>
+              <div class="k-big" style="margin-top:3cqw">Scan a kit, part or bin</div>
+              <div class="k-mid k-sub" style="margin-top:1cqw">Point the scanner at the serial plate.</div>
+              <button class="k-btn go" style="margin-top:auto;align-self:flex-start" data-go="kit">Scan PBKT-0300-0000</button>
+            </section>
+            <section class="k-view" data-v="kit" aria-label="Kit">
+              <div class="k-bar"><span>JORDAN LEE</span><span>BASE ROBOT KIT</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:1.6cqw;align-items:center;margin-top:2cqw"><span class="k-serial">PBKT-0300-0000</span><span class="k-chip"><i></i><span>Ready</span></span></div>
+              <div class="k-mid k-sub" style="margin:1.4cqw 0 2cqw">Brain · 2 drive motors · battery pack · building parts</div>
+              <div class="k-grid2">
+                <button class="k-btn go" data-go="take">Take it</button>
+                <button class="k-btn ghost" data-go="wrong">Something is wrong</button>
+                <button class="k-btn ghost" data-go="audit">Audit kit</button>
+                <button class="k-btn ghost" data-go="lock">Done</button>
+              </div>
+            </section>
+            <section class="k-view" data-v="wrong" aria-label="Report a problem">
+              <div class="k-bar"><span>JORDAN LEE</span><span>PBKT-0300-0000</span></div>
+              <div class="k-big" style="margin-top:2cqw">What is wrong with it?</div>
+              <div class="k-grid2">
+                <button class="k-btn ghost" data-go="logged" data-why="Missing part">Missing part</button>
+                <button class="k-btn ghost" data-go="logged" data-why="Motor will not spin">Motor will not spin</button>
+                <button class="k-btn ghost" data-go="logged" data-why="Brain will not power on">Brain will not power on</button>
+                <button class="k-btn ghost" data-go="logged" data-why="Something else">Something else</button>
+              </div>
+            </section>
+            <section class="k-view" data-v="done" aria-label="Done">
+              <div class="k-bar"><span>JORDAN LEE</span><span>WORKING</span></div>
+              <div class="k-big" style="margin-top:3cqw" id="donetxt">Printing your loan receipt.</div>
+              <div class="k-mid k-sub" style="margin-top:1cqw" id="donesub">Bring it back to any kiosk.</div>
+              <div class="k-receipt" id="rcpt">PROTO ROBOTICS<br>LOAN RECEIPT<br>──────────────<br>PBKT-0300-0000<br>Base robot kit<br>To: Jordan Lee<br>Due: Fri 5:00 PM<br>──────────────<br>Scan to return</div>
+            </section>
+          </div>
+        </div>
+        <div class="k-log" id="klog" aria-label="What the system records"><div><time>--:--</time><span>Waiting for a badge tap. Each step you take is recorded here.</span></div></div>
+        <p class="case-demo-caption">The log under the kiosk shows what PROTO Connect writes down at each step. That record is the whole point. It's how the team knows where everything is without asking.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-wide">
+      <h2 class="case-h2">Before and after</h2>
+      <div class="case-pair">
+        <div class="case-card">
+          <h3>Before</h3>
+          <svg viewBox="0 0 420 170" role="img" aria-label="Three separate apps, each with its own database, plus a separate phone user list">
+            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#38455e">
+              <rect x="10" y="20" width="110" height="44" rx="8" fill="none" stroke="#9aa6ba" />
+              <text x="65" y="47" text-anchor="middle">Sign-in app</text>
+              <rect x="155" y="20" width="110" height="44" rx="8" fill="none" stroke="#9aa6ba" />
+              <text x="210" y="47" text-anchor="middle">Team app</text>
+              <rect x="300" y="20" width="110" height="44" rx="8" fill="none" stroke="#9aa6ba" />
+              <text x="355" y="47" text-anchor="middle">Inventory app</text>
+              <ellipse cx="65" cy="112" rx="34" ry="12" fill="none" stroke="#9aa6ba" /><text x="65" y="116" text-anchor="middle">db</text>
+              <ellipse cx="210" cy="112" rx="34" ry="12" fill="none" stroke="#9aa6ba" /><text x="210" y="116" text-anchor="middle">db</text>
+              <ellipse cx="355" cy="112" rx="34" ry="12" fill="none" stroke="#9aa6ba" /><text x="355" y="116" text-anchor="middle">db</text>
+              <path d="M65 64v36M210 64v36M355 64v36" stroke="#9aa6ba" />
+              <path d="M300 54C250 90 240 100 236 108" stroke="#c0392b" stroke-dasharray="4 3" fill="none" />
+              <text x="268" y="96" fill="#c0392b">reads it directly</text>
+              <rect x="120" y="140" width="180" height="24" rx="6" fill="none" stroke="#9aa6ba" />
+              <text x="210" y="156" text-anchor="middle">Phones: their own user list</text>
+            </g>
+          </svg>
+          <ul>
+            <li>Three apps, three databases, one shared cookie holding them together.</li>
+            <li>The old inventory backend was one 10,800-line file.</li>
+            <li>Kiosk updates were copied over by hand. One kiosk had been unreachable for 55 days before anyone noticed.</li>
+            <li>Money lived in a spreadsheet fed by an automation, with 141 loose receipt files.</li>
+          </ul>
+        </div>
+        <div class="case-card">
+          <h3>After</h3>
+          <svg viewBox="0 0 420 170" role="img" aria-label="One identity and one database serving every module, kiosk and phone">
+            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#0d1c36">
+              <rect x="120" y="14" width="180" height="40" rx="10" fill="none" stroke="#0d1c36" stroke-width="2" />
+              <text x="210" y="38" text-anchor="middle" font-weight="600">One sign-in</text>
+              <rect x="90" y="70" width="240" height="44" rx="10" fill="#0d1c36" />
+              <text x="210" y="97" text-anchor="middle" fill="#fff" font-weight="600">PROTO Connect · one database</text>
+              <path d="M210 54v16" stroke="#0d1c36" stroke-width="2" />
+              <g fill="#38455e">
+                <text x="40" y="152" text-anchor="middle">Kiosks</text>
+                <text x="125" y="152" text-anchor="middle">Phones</text>
+                <text x="210" y="152" text-anchor="middle">Printers</text>
+                <text x="295" y="152" text-anchor="middle">Finance</text>
+                <text x="380" y="152" text-anchor="middle">Tasks</text>
+              </g>
+              <path d="M210 114v14M40 128h340M40 128v10M125 128v10M210 128v10M295 128v10M380 128v10" stroke="#0d1c36" fill="none" />
+            </g>
+          </svg>
+          <ul>
+            <li>One identity and one database for the whole organization.</li>
+            <li>Kiosk updates ship as versioned releases to a test kiosk first, and roll back on their own if a kiosk comes up unhealthy.</li>
+            <li>One golden SD card image. A new Pi is told its job and sets itself up.</li>
+            <li>Receipts, approvals and reimbursements live in the same system as the inventory they paid for.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-wide">
+      <h2 class="case-h2">What it does now</h2>
+      <p>PROTO Connect grew into the place the team runs from. The parts that matter most to how we make things:</p>
+      <div class="case-facts">
+        <div class="case-fact"><b>Serialized inventory</b><span>Every kit, part and bin carries a PROTO serial. Checkouts, returns, problem tickets, work orders and room audits all hang off it.</span></div>
+        <div class="case-fact"><b>Kit recipes</b><span>Each kit type has a recipe of expected parts. An audit at the kiosk counts against it, so a missing motor shows up before a classroom finds it.</span></div>
+        <div class="case-fact"><b>Incoming parcels</b><span>Orders are tracked across UPS, FedEx, USPS and DHL, so the team knows what is arriving and when.</span></div>
+        <div class="case-fact"><b>3D printer farm</b><span>A Pi runs the printers on their own network. Print queues, runout alerts, and part serial numbers cut into the model before it's sliced.</span></div>
+        <div class="case-fact"><b>Time clock</b><span>Badge in at a kiosk. It replaced a weekly timesheet. A time study cut the kiosk's countdown from 15 seconds to 5, because people were standing there waiting to punch in.</span></div>
+        <div class="case-fact"><b>Fleet management</b><span>Every Pi reports its health. One screen shows what each one is doing, and it can update or restart them remotely.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-wide">
+      <h2 class="case-h2">How the pieces connect</h2>
+      <div class="case-diagram">
+        <svg viewBox="0 0 900 300" role="img" aria-label="Architecture: browsers and kiosks reach PROTO Connect through a secure edge; Connect owns the database; Pis run printers, phones and kiosks">
+          <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#0d1c36">
+            <rect x="20" y="40" width="150" height="52" rx="10" fill="none" stroke="#9aa6ba" /><text x="95" y="71" text-anchor="middle">Team browsers</text>
+            <rect x="20" y="190" width="150" height="52" rx="10" fill="none" stroke="#9aa6ba" /><text x="95" y="221" text-anchor="middle">Kiosk Pis</text>
+            <rect x="230" y="40" width="150" height="52" rx="10" fill="none" stroke="#9aa6ba" /><text x="305" y="64" text-anchor="middle">Secure edge</text><text x="305" y="80" text-anchor="middle" fill="#5a6880" font-size="11">+ single sign-on</text>
+            <rect x="230" y="190" width="150" height="52" rx="10" fill="none" stroke="#9aa6ba" /><text x="305" y="214" text-anchor="middle">Private network</text><text x="305" y="230" text-anchor="middle" fill="#5a6880" font-size="11">device tokens</text>
+            <rect x="440" y="100" width="190" height="80" rx="12" fill="#0d1c36" /><text x="535" y="136" text-anchor="middle" fill="#fff" font-weight="600">PROTO Connect</text><text x="535" y="156" text-anchor="middle" fill="#a9bad8" font-size="11">web app + jobs</text>
+            <rect x="690" y="40" width="190" height="52" rx="10" fill="none" stroke="#9aa6ba" /><text x="785" y="71" text-anchor="middle">Postgres + cache</text>
+            <rect x="690" y="124" width="190" height="52" rx="10" fill="none" stroke="#9aa6ba" /><text x="785" y="148" text-anchor="middle">Printer + phone Pis</text><text x="785" y="164" text-anchor="middle" fill="#5a6880" font-size="11">3D farm, scanner, PBX</text>
+            <rect x="690" y="208" width="190" height="52" rx="10" fill="none" stroke="#9aa6ba" /><text x="785" y="232" text-anchor="middle">Files, mail, AI</text><text x="785" y="248" text-anchor="middle" fill="#5a6880" font-size="11">self-hosted services</text>
+            <g stroke="#0d1c36" fill="none" stroke-width="1.5">
+              <path d="M170 66h60M170 216h60M380 66C420 66 410 120 440 128M380 216C420 216 410 160 440 152M630 128C660 128 660 66 690 66M630 140h60M630 152C660 152 660 234 690 234" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p class="case-note" style="margin-top:12px">Simplified on purpose. Real hostnames and network details stay off a public page.</p>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-col">
+      <h2 class="case-h2">By the numbers</h2>
+      <p>Counted from the code in November 2026. "Measured" means counted or recorded. "Target" is a design goal nobody has timed yet.</p>
+      <table class="case-table">
+        <thead><tr><th>What</th><th style="text-align:right">Figure</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Legacy systems replaced</td><td class="num">5</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Database tables, across 15 schemas</td><td class="num">204</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Database migrations shipped</td><td class="num">137</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Automated test files</td><td class="num">330</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Kiosk chooser countdown, after a time study</td><td class="num">15 s → 5 s</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Merge to live</td><td class="num">~5 min</td><td><span class="case-tag">TARGET</span></td></tr>
+          <tr><td>New Pi, box to working</td><td class="num">~15 min</td><td><span class="case-tag">TARGET</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="case-honest">
+    <p><strong>How I built it.</strong> I designed PROTO Connect and the kiosk fleet and directed their build with AI coding tools. I wrote the requirements, decided the architecture, set the tests every change has to pass, and made the go or no-go call on every release. The tools typed most of the code. The judgment, and the responsibility when it broke at 7 AM before a class, were mine.</p>
+  </section>
+
+  <div class="case-next">
+    <a href="../index.html#systems">← All systems</a>
+    <a href="proto-kit.html">Next: the PROTO kit →</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-copy">© 2026 Patrick Stolinski</div>
+    <div class="footer-logo">PS<span>.</span></div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/pstolinski" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      <a href="https://github.com/pstolinski" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    </div>
+  </footer>
+
+  <script src="kiosk-demo.js"></script>
+</body>
+
+</html>

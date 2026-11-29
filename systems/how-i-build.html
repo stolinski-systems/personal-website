@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Build · Patrick Stolinski</title>
+  <meta name="description"
+    content="How I build software with AI agents inside guardrails: approve first, a test gate nothing skips, and a one-tap way back. The system behind it runs on one Raspberry Pi 5.">
+  <meta property="og:title" content="How I Build · Patrick Stolinski">
+  <meta property="og:description" content="AI does the typing. I own the requirements, the tests and the go or no-go. A system called Secretary General keeps that split honest.">
+  <meta property="og:image" content="https://patrickstolinski.com/img/patrick.jpg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+  <style>
+    /* The mission feed demo. Cards stack in a feed on the left; the flow
+       diagram on the right lights up the stage the mission has reached.
+       Everything is scripted with invented data (mission-demo.js). */
+    .md-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; margin-top: 28px; }
+    .md-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .md-pick button { font: 500 13px var(--font-mono); padding: 10px 14px; min-height: 44px; border-radius: 99px; border: 1px solid var(--border); background: #fff; color: var(--navy-ink); cursor: pointer; }
+    .md-pick button[aria-pressed="true"] { background: var(--navy-ink); color: #fff; border-color: var(--navy-ink); }
+    .md-pick button:hover { border-color: var(--navy-ink); }
+    .md-feed { display: grid; gap: 10px; min-height: 260px; }
+    .md-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; animation: mdin .3s ease; }
+    @keyframes mdin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .md-meta { font: 500 12px var(--font-mono); letter-spacing: .06em; color: var(--muted-on-white); text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 8px; }
+    .md-ask { font: 600 18px/1.4 var(--font-display); color: var(--navy-ink); margin: 0; overflow-wrap: anywhere; }
+    .md-card p { font-size: 15px; line-height: 1.55; margin: 6px 0 0; }
+    .md-card ul { margin: 6px 0 0; padding-left: 1.1em; }
+    .md-card li { font-size: 15px; line-height: 1.5; margin: 3px 0; }
+    .md-files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding: 0; list-style: none; }
+    .md-files li { font: 12px var(--font-mono); background: var(--bg-light); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; margin: 0; overflow-wrap: anywhere; }
+    .md-files li.hot { border-color: #e7a19b; background: #fdecea; color: #8c1d16; }
+    .md-chip { display: inline-block; font: 600 12px var(--font-mono); letter-spacing: .05em; padding: 3px 10px; border-radius: 99px; }
+    .md-chip.green { background: #e3f4ea; color: #17603d; }
+    .md-chip.yellow { background: #fff1cf; color: #6e4800; }
+    .md-chip.red { background: #b3261e; color: #fff; }
+    .md-btn { font: 700 14px var(--font-display); letter-spacing: .03em; min-height: 44px; padding: 10px 22px; border-radius: 99px; border: 0; cursor: pointer; background: var(--navy-ink); color: #fff; }
+    .md-btn:hover { background: var(--blue); }
+    .md-btn.ghost { background: #fff; color: var(--navy-ink); border: 1px solid var(--navy-ink); }
+    .md-btn.ghost:hover { background: var(--bg-light); }
+    .md-btn:focus-visible, .md-pick button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+    .md-btn[disabled] { opacity: .5; cursor: default; }
+    .md-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+    .md-row span { font-size: 14px; color: var(--muted-on-white); }
+    .md-steps { list-style: none; padding: 0 !important; margin: 6px 0 0 !important; }
+    .md-steps li { display: flex; gap: 10px; align-items: baseline; }
+    .md-steps span { flex: 1 1 0; min-width: 0; }
+    .md-steps i { font-style: normal; font: 700 14px var(--font-mono); width: 1.2em; flex: none; text-align: center; }
+    .md-steps .ok i { color: #17603d; }
+    .md-steps .bad i { color: #b3261e; }
+    .md-steps .skip { color: var(--muted-on-white); }
+    .md-steps small { font: 12px var(--font-mono); color: var(--muted-on-white); margin-left: auto; padding-left: 8px; text-align: right; }
+    .md-commit { font: 12px/1.55 var(--font-mono); background: var(--navy-ink); color: #dfe7f5; border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .md-result { font: 800 20px/1.25 var(--font-display); margin: 0; }
+    .md-result:focus { outline: none; }
+    .md-card.shipped { border-color: #8fcfa9; background: #f2faf5; }
+    .md-card.shipped .md-result { color: #17603d; }
+    .md-card.halted { border-color: #e7a19b; background: #fdf3f2; }
+    .md-card.halted .md-result { color: #8c1d16; }
+    .md-card.reverted { border-color: var(--navy-ink); }
+    .md-card.reverted .md-result { color: var(--navy-ink); }
+    .md-note { font-size: 13px !important; color: var(--muted-on-white); }
+
+    /* Flow diagram: nodes are groups with data-node; the script sets
+       done / cur / halt on them. Without the script it reads as a plain chart. */
+    .md-flow { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 16px; position: sticky; top: 96px; }
+    .md-flow h3 { font: 700 13px var(--font-mono); letter-spacing: .08em; color: var(--muted-on-white); text-transform: uppercase; margin: 0 0 8px; }
+    .md-flow svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+    .fl-node rect { fill: #fff; stroke: #9aa6ba; stroke-width: 1.5; transition: fill .25s, stroke .25s; }
+    .fl-node text { fill: #38455e; font: 500 13px 'IBM Plex Mono', monospace; transition: fill .25s; }
+    .fl-node.done rect { fill: var(--navy-ink); stroke: var(--navy-ink); }
+    .fl-node.done text { fill: #fff; }
+    .fl-node.cur rect { fill: #e8f6fc; stroke: var(--blue); stroke-width: 3; }
+    .fl-node.cur text { fill: var(--navy-ink); font-weight: 600; }
+    .fl-node.halt rect { fill: #b3261e; stroke: #b3261e; }
+    .fl-node.halt text { fill: #fff; }
+    .fl-revert { stroke: #9aa6ba; transition: stroke .25s; }
+    .fl-revert.cur { stroke: var(--blue); stroke-width: 3; }
+    .fl-stop { stroke: #c9b1ae; }
+    .fl-stop.cur { stroke: #b3261e; stroke-width: 2.5; }
+
+    @media (max-width: 900px) {
+      .md-grid { grid-template-columns: 1fr; }
+      .md-flow { position: static; }
+    }
+    @media (max-width: 600px) {
+      .md-steps li.bad { flex-wrap: wrap; }
+      .md-steps li.bad small { flex-basis: 100%; margin-left: 0; padding-left: calc(1.2em + 10px); text-align: left; }
+      .md-pick button { padding: 8px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .md-card { animation: none; }
+      .fl-node rect, .fl-node text, .fl-revert { transition: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a href="../index.html#top" class="nav-logo">PS<span>.</span></a>
+    <div class="nav-links">
+      <a href="../index.html#systems">SYSTEMS</a>
+      <a href="../index.html#work">WORK</a>
+      <a href="../index.html#flight">FLIGHT LOG</a>
+      <a href="../index.html#contact" class="nav-cta">CONTACT</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="kicker">CASE STUDY · HOW I BUILD</div>
+    <h1 class="case-title">AI does the typing. I own what ships.</h1>
+    <p class="case-lede">I build most of my software with AI coding agents, inside guardrails I designed. The agent writes the code. I write the requirements, set the tests every change has to pass, and make the go or no-go call. A system I built called Secretary General keeps that split honest, on one Raspberry Pi 5 that never sleeps.</p>
+    <div class="case-figs">
+      <div class="case-fig"><b>88</b><span>architecture decisions written down, each with its reasons</span></div>
+      <div class="case-fig"><b>171</b><span>missions in the busiest single week</span></div>
+      <div class="case-fig"><b>~5 min</b><span>from a green test run to live</span></div>
+      <div class="case-fig"><b>1 tap</b><span>to undo any change that shipped</span></div>
+    </div>
+  </header>
+
+  <section class="case-body">
+    <div class="case-col">
+      <h2 class="case-h2">Why I work this way</h2>
+      <p>An AI agent can write a feature in minutes. It can also write a bad database migration in minutes. Speed was never the hard part. The hard part is knowing what you shipped, why, and how to take it back.</p>
+      <p>So I split the job in two. The agent types. I own the requirements, the tests, and the decision. Then I built a system that makes that split hard to cheat on, even when I'm tired, busy, or tempted to "just push it."</p>
+      <p>Its unit of work is a <strong>mission</strong>: one repository, one request, one guardrail profile, one AI coding session. Small enough to review. Small enough to undo. If a request is bigger than that, it becomes several missions, not one big one.</p>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-wide">
+      <div class="case-col" style="margin:0">
+        <h2 class="case-h2">Watch a mission</h2>
+        <p>Pick a request and tap Approve. You'll see what happens to every change, from a sentence somebody typed to code that's live, or code that never got there.</p>
+        <p class="case-note">Invented data. The repositories, requests and test names are made up for this page. The steps and the rules are the real ones.</p>
+      </div>
+      <div class="md-grid">
+        <div>
+          <div class="md-pick" role="group" aria-label="Pick a mission">
+            <button type="button" data-m="0" aria-pressed="true">inventory-app</button>
+            <button type="button" data-m="1" aria-pressed="false">course-pipeline</button>
+            <button type="button" data-m="2" aria-pressed="false">kiosk-fleet</button>
+          </div>
+          <div class="md-feed" id="mdfeed" role="log" aria-live="polite" aria-label="Mission feed" tabindex="-1">
+            <div class="md-card"><p>This demo needs JavaScript. The diagram beside it shows the same steps.</p></div>
+          </div>
+        </div>
+        <aside class="md-flow" aria-label="Where the mission is">
+          <h3>Where it is now</h3>
+          <svg viewBox="0 0 360 500" role="img" aria-label="Flow: request, draft with a risk label, approve, mission, test gate, deploy branch, live. A failed test gate halts and emails. A dashed revert path goes from live back to the deploy branch.">
+            <defs>
+              <marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9aa6ba" /></marker>
+            </defs>
+            <g stroke="#9aa6ba" stroke-width="1.5" fill="none" marker-end="url(#fa)">
+              <path d="M160 56v26" /><path d="M160 126v26" /><path d="M160 196v26" /><path d="M160 266v26" /><path d="M160 336v26" /><path d="M160 406v26" />
+            </g>
+            <g class="fl-node" data-node="request"><rect x="70" y="16" width="180" height="40" rx="10" /><text x="160" y="41" text-anchor="middle">Request</text></g>
+            <g class="fl-node" data-node="draft"><rect x="70" y="86" width="180" height="40" rx="10" /><text x="160" y="111" text-anchor="middle">Draft + risk label</text></g>
+            <g class="fl-node" data-node="approve"><rect x="70" y="156" width="180" height="40" rx="10" /><text x="160" y="181" text-anchor="middle">Approve</text></g>
+            <g class="fl-node" data-node="mission"><rect x="70" y="226" width="180" height="40" rx="10" /><text x="160" y="251" text-anchor="middle">Mission</text></g>
+            <g class="fl-node" data-node="gate"><rect x="70" y="296" width="180" height="40" rx="10" /><text x="160" y="321" text-anchor="middle">Test gate</text></g>
+            <g class="fl-node" data-node="deploy"><rect x="70" y="366" width="180" height="40" rx="10" /><text x="160" y="391" text-anchor="middle">Deploy branch</text></g>
+            <g class="fl-node" data-node="live"><rect x="70" y="436" width="180" height="40" rx="10" /><text x="160" y="461" text-anchor="middle">Live</text></g>
+            <path class="fl-stop" data-edge="halt" d="M250 316h24" stroke-width="1.5" fill="none" stroke-dasharray="3 3" />
+            <g class="fl-node" data-node="halt"><rect x="274" y="296" width="80" height="40" rx="10" /><text x="314" y="314" text-anchor="middle" font-size="11">Halt +</text><text x="314" y="328" text-anchor="middle" font-size="11">email</text></g>
+            <path class="fl-revert" data-edge="revert" d="M70 456H40V386h26" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#fa)" />
+            <text x="26" y="421" text-anchor="middle" transform="rotate(-90 26 421)" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5a6880">REVERT</text>
+          </svg>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-wide">
+      <h2 class="case-h2">Rules I don't bend</h2>
+      <p>Each of these started as a decision I wrote down with its reasons. Changing one means writing a new decision that says what changed and why. Not quietly editing the old one.</p>
+      <div class="case-facts">
+        <div class="case-fact"><b>Approve before any code</b><span>A teammate's request first gets a read-only pass that drafts the plan: what changes, how, which files, and a risk label. I approve it in one tap from an email. My own requests skip the draft, because my submission is the approval.</span></div>
+        <div class="case-fact"><b>The test gate is not optional</b><span>Typecheck and tests run on every change. Green means commit and push to the deploy branch, live in about five minutes. Red stops the mission and emails me the failure. No lane gets to skip it.</span></div>
+        <div class="case-fact"><b>Every change has a way back</b><span>Anything that ships gets a revert button. A mission isn't done until its undo works. That's what lets me approve before the work instead of reviewing a pile of code after it.</span></div>
+        <div class="case-fact"><b>Labels, not walls</b><span>The risk gate marks changes red for database migrations, sign-in and payments, and guardrail for deploy scripts, credentials and the agents' own permissions. Guardrail is the loudest alarm and leads the email. Nothing decides for me. I make every go or no-go call.</span></div>
+        <div class="case-fact"><b>Capabilities, not credentials</b><span>Least privilege, enforced by what a process can do, not what it's told. The agent box holds almost nothing worth stealing. Production machines pull their own updates with read-only keys. Team sessions run as separate users.</span></div>
+        <div class="case-fact"><b>Every commit says why</b><span>Each commit carries a Why: line and a Requested-by: line. Six months later, the history answers "who asked for this, and what were they trying to fix?" without anyone's memory.</span></div>
+        <div class="case-fact"><b>Cheapest model by default</b><span>Each run picks a model from a price ladder, and the default is the cheapest one. Reaching for a heavier model is a choice I make on purpose, one run at a time.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-col">
+      <h2 class="case-h2">Borrowed from the cockpit</h2>
+      <p>I'm a flight instructor, and most of this came from aviation. Pilots don't run the checklist when they feel like it. They run it every time, because the day you skip it is the day it mattered. The test gate is my checklist.</p>
+      <p>Below ten thousand feet, the cockpit goes sterile: only talk that matters to the flight. A mission works the same way. One repository, one request, no side quests. If an agent reaches for a guardrail file the approval didn't name, the mission stops.</p>
+      <p>And a go-around isn't a failure. It's a plan you practiced so you're never tempted to force a bad landing. Revert is my go-around. It's cheap, it's one tap, and because it always works, I never have to defend a bad change just because it's already out there.</p>
+      <p>The whole thing runs on one Raspberry Pi 5. That constraint helps. There's no cloud cluster to hide sloppy work behind, and the box has to recover from a power cut on its own.</p>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-col">
+      <h2 class="case-h2">It also keeps the lights on</h2>
+      <p>The same system looks after PROTO's fleet of Raspberry Pi kiosks. Every 30 minutes it checks each one, cleans up what's safe to clean, and flags what needs a person. Each morning I get one digest instead of a dozen alerts. If something on a kiosk needs code to fix, that fix goes through a mission like everything else.</p>
+      <p>It ran the work on <a href="proto-connect.html">PROTO Connect</a>, the kiosk fleet, and a semester course project. Same rules for all three.</p>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-col">
+      <h2 class="case-h2">By the numbers</h2>
+      <p>Counted in November 2026. "Measured" means counted from the record. "By design" is how the system is set up to behave.</p>
+      <table class="case-table">
+        <thead><tr><th>What</th><th style="text-align:right">Figure</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Architecture decision records</td><td class="num">88</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Missions in the busiest week</td><td class="num">171</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Green test run to live</td><td class="num">~5 min</td><td><span class="case-tag">BY DESIGN</span></td></tr>
+          <tr><td>Kiosk fleet health check</td><td class="num">every 30 min</td><td><span class="case-tag">BY DESIGN</span></td></tr>
+          <tr><td>Undo a shipped change</td><td class="num">1 tap</td><td><span class="case-tag">BY DESIGN</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="case-honest">
+    <p><strong>How I built it.</strong> AI agents type most of the code. I write the requirements, design the system, set the tests every change must pass, and decide what ships. I'm upfront about that because hiding it would be the opposite of the point. The whole system exists to make it obvious who decided what.</p>
+  </section>
+
+  <div class="case-next">
+    <a href="season-pipeline.html">← The season pipeline</a>
+    <a href="proto-connect.html">Back to PROTO Connect →</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-copy">© 2026 Patrick Stolinski</div>
+    <div class="footer-logo">PS<span>.</span></div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/pstolinski" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      <a href="https://github.com/pstolinski" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    </div>
+  </footer>
+
+  <script src="mission-demo.js"></script>
+</body>
+
+</html>

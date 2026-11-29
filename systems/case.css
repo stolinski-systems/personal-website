@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Case studies (systems/*.html). Loaded AFTER ../styles.css, so the nav,
+   footer, buttons and tokens come from the main site unchanged. Everything
+   here is case-study layout: the navy header band, the reading column, the
+   figure strip, the demo stage and the diagrams.
+   ========================================================================== */
+
+.case-hero {
+  background: var(--navy-ink);
+  color: #fff;
+  padding: 150px var(--pad-x) 72px;
+}
+
+.case-hero .kicker { color: var(--sky); }
+
+.case-title {
+  font: 800 clamp(34px, 5vw, 60px)/1.04 var(--font-display);
+  letter-spacing: -.02em;
+  margin: 14px 0 18px;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.case-lede {
+  color: var(--on-navy);
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0;
+}
+
+.case-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 28px;
+  margin-top: 48px;
+  max-width: 1100px;
+}
+
+.case-fig b {
+  display: block;
+  font: 800 clamp(30px, 3.6vw, 44px)/1 var(--font-display);
+  color: #fff;
+}
+
+.case-fig span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted-on-navy);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.case-body { padding: 80px var(--pad-x); }
+.case-body.light { background: var(--bg-light); }
+
+.case-col {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.case-wide {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.case-h2 {
+  font: 800 clamp(26px, 3vw, 36px)/1.1 var(--font-display);
+  color: var(--navy-ink);
+  letter-spacing: -.01em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+
+.case-h3 {
+  font: 700 19px/1.3 var(--font-display);
+  color: var(--navy-ink);
+  margin: 28px 0 8px;
+}
+
+.case-body p,
+.case-body li {
+  color: var(--body-on-white);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.case-body p { margin: 0 0 16px; }
+.case-body ul, .case-body ol { padding-left: 1.2em; margin: 0 0 16px; }
+.case-body li { margin: 6px 0; }
+.case-body strong { color: var(--navy-ink); }
+
+.case-note {
+  font-size: 14px !important;
+  color: var(--muted-on-white) !important;
+}
+
+/* Two columns that stack on a phone: prose beside a picture or a demo */
+.case-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+/* Before / after cards */
+.case-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.case-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.case-card h3 {
+  font: 700 13px var(--font-mono);
+  letter-spacing: .08em;
+  color: var(--muted-on-white);
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.case-card p, .case-card li { font-size: 16px; }
+
+.case-card svg { width: 100%; height: auto; display: block; margin: 6px 0 14px; }
+
+/* Lists of short labelled facts (modules, decisions) */
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.case-fact {
+  border-top: 2px solid var(--navy-ink);
+  padding-top: 12px;
+}
+
+.case-fact b {
+  display: block;
+  font: 700 16px var(--font-display);
+  color: var(--navy-ink);
+  margin-bottom: 4px;
+}
+
+.case-fact span { font-size: 15px; line-height: 1.55; color: var(--body-on-white); }
+
+/* Numbers table: measured vs target, right-aligned figures */
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.case-table th {
+  text-align: left;
+  font: 600 12px var(--font-mono);
+  letter-spacing: .08em;
+  color: var(--muted-on-white);
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--border);
+}
+
+.case-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-row);
+  color: var(--body-on-white);
+  vertical-align: top;
+}
+
+.case-table td.num {
+  text-align: right;
+  white-space: nowrap;
+  font: 700 18px var(--font-display);
+  color: var(--navy-ink);
+}
+
+.case-tag {
+  display: inline-block;
+  font: 500 11px var(--font-mono);
+  letter-spacing: .06em;
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--muted-on-white);
+  white-space: nowrap;
+}
+
+/* The "how I build" honesty band at the foot of each case */
+.case-honest {
+  background: var(--navy);
+  color: #fff;
+  padding: 56px var(--pad-x);
+}
+
+.case-honest p {
+  max-width: 70ch;
+  margin: 0 auto;
+  color: var(--on-navy);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.case-honest strong { color: #fff; }
+
+/* Next case link */
+.case-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 40px var(--pad-x);
+  background: #fff;
+  border-top: 1px solid var(--border);
+}
+
+.case-next a {
+  font: 700 18px var(--font-display);
+  color: var(--navy-ink);
+  text-decoration: none;
+}
+
+.case-next a:hover { color: var(--blue); }
+
+/* Diagram frame: SVG drawn at its real width, labels in their own space */
+.case-diagram {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.case-diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+
+.case-demo-caption {
+  font-size: 14px !important;
+  color: var(--muted-on-white) !important;
+  margin-top: 12px !important;
+}
+
+@media (max-width: 900px) {
+  .case-split { grid-template-columns: 1fr; }
+  .case-hero { padding-top: 120px; }
+}
+
+@media (max-width: 600px) {
+  .case-table { font-size: 14px; }
+  .case-table td.num { font-size: 16px; }
+}

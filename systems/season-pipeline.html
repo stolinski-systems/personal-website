@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A season-aggregation pipeline · Patrick Stolinski</title>
+  <meta name="description"
+    content="How a four-person student team turned thousands of half-hour carbon flux maps from field trials into one honest season total per plot, and what the sensor taught us about resolution.">
+  <meta property="og:title" content="A season-aggregation pipeline · Patrick Stolinski">
+  <meta property="og:description" content="Thousands of half-hour flux maps in, one honest number per plot out. Built with AI-assisted development, checked by people.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="case.css">
+  <style>
+    /* The season build demo. Everything inside it is drawn from synthetic
+       data the script generates at load. The card is white "work" on the
+       light band, controls wear the site's navy and sky. */
+    .sp-demo { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(14px, 2.4vw, 26px); margin-top: 26px; }
+    .sp-head { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .sp-synth { font: 500 12px var(--font-mono); letter-spacing: .04em; color: var(--navy-ink); border: 1px dashed #9aa6ba; border-radius: 99px; padding: 6px 12px; background: var(--bg-light); }
+    .sp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sp-chip, .sp-seg button, .sp-toggle { font: 600 14px var(--font-display); min-height: 40px; padding: 8px 14px; border-radius: 99px; border: 1px solid #c9d2e0; background: #fff; color: var(--navy-ink); cursor: pointer; }
+    .sp-chip b { font: 500 12px var(--font-mono); margin-right: 6px; color: var(--muted-on-white); }
+    .sp-chip[aria-pressed="true"], .sp-seg button[aria-pressed="true"], .sp-toggle[aria-pressed="true"] { background: var(--navy-ink); border-color: var(--navy-ink); color: #fff; }
+    .sp-chip[aria-pressed="true"] b { color: var(--sky); }
+    .sp-chip:hover, .sp-seg button:hover, .sp-toggle:hover { border-color: var(--navy-ink); }
+    .sp-demo button:focus-visible, .sp-demo input:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+    .sp-main { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(18px, 3vw, 36px); align-items: start; }
+    .sp-mapwrap, .sp-curvewrap { width: 100%; }
+    .sp-mapwrap canvas, .sp-curvewrap canvas { display: block; width: 100%; border-radius: 10px; }
+    .sp-mapwrap canvas { background: var(--bg-light); }
+    .sp-legend { display: flex; align-items: center; gap: 10px; margin-top: 10px; font: 500 12px var(--font-mono); color: var(--muted-on-white); }
+    .sp-legend[hidden] { display: none; }
+    .sp-legend-bar { flex: 1; height: 10px; border-radius: 99px; border: 1px solid var(--border); }
+    .sp-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #d3d9e2; vertical-align: -2px; margin-right: 4px; }
+    .sp-say { min-height: 3.4em; margin: 0 0 14px !important; font-size: 16px !important; color: var(--navy-ink) !important; }
+    .sp-read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0 0 14px; }
+    .sp-read div { border-top: 1px solid var(--border); padding-top: 8px; }
+    .sp-read dt { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted-on-white); }
+    .sp-read dd { margin: 2px 0 0; font: 700 18px var(--font-display); color: var(--navy-ink); font-variant-numeric: tabular-nums; }
+    .sp-opts { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 14px; }
+    .sp-seg { display: inline-flex; align-items: center; gap: 6px; }
+    .sp-seg > span { font: 500 12px var(--font-mono); color: var(--muted-on-white); margin-right: 2px; }
+    .sp-footnote { margin: 12px 0 0 !important; font-size: 14px !important; color: var(--body-on-white) !important; background: var(--bg-light); border-radius: 10px; padding: 10px 12px; }
+    .sp-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .sp-play { font: 700 15px var(--font-display); min-height: 46px; min-width: 112px; padding: 10px 18px; border-radius: 99px; border: 0; background: var(--navy-ink); color: #fff; cursor: pointer; }
+    .sp-play:hover { background: var(--navy); }
+    .sp-play span { display: inline-block; width: 1.1em; color: var(--sky); }
+    .sp-track { position: relative; padding-bottom: 12px; }
+    .sp-track input { width: 100%; margin: 0; accent-color: var(--navy-ink); height: 28px; cursor: pointer; }
+    .sp-gaps { position: absolute; left: 8px; right: 8px; bottom: 0; height: 8px; }
+    .sp-gaps i { position: absolute; top: 0; width: 3px; height: 8px; margin-left: -1.5px; border-radius: 2px; background: #9aa6ba; }
+    .sp-dayout { font: 700 16px var(--font-display); color: var(--navy-ink); min-width: 4.6em; text-align: right; font-variant-numeric: tabular-nums; }
+    .sp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .sp-intro { max-width: 70ch; }
+    .sp-quote { margin: 26px 0; padding: 18px 22px; border-left: 4px solid var(--sky); background: var(--bg-light); border-radius: 0 12px 12px 0; font: 800 clamp(22px, 2.6vw, 28px)/1.25 var(--font-display); color: var(--navy-ink); }
+    .sp-gate { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 20px 0; font: 14px/1.6 var(--font-mono); color: var(--body-on-white); }
+    .sp-gate b { color: var(--navy-ink); }
+    @media (max-width: 900px) { .sp-main { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .sp-controls { grid-template-columns: auto minmax(0, 1fr); }
+      .sp-dayout { grid-column: 1 / -1; text-align: left; order: -1; }
+      .sp-chip, .sp-seg button, .sp-toggle { font-size: 13px; padding: 8px 11px; }
+      .sp-read dd { font-size: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a href="../index.html#top" class="nav-logo">PS<span>.</span></a>
+    <div class="nav-links">
+      <a href="../index.html#systems">SYSTEMS</a>
+      <a href="../index.html#work">WORK</a>
+      <a href="../index.html#flight">FLIGHT LOG</a>
+      <a href="../index.html#contact" class="nav-cta">CONTACT</a>
+    </div>
+  </nav>
+
+  <header class="case-hero">
+    <div class="kicker">CASE STUDY · A SEASON-AGGREGATION PIPELINE</div>
+    <h1 class="case-title">Thousands of half‑hour maps in. One honest number per plot out.</h1>
+    <p class="case-lede">This fall I led a four-person team in an Applied AI course, working for industry partners who are leaders in their respective fields. They had carbon flux maps from field trials, every half hour, all season. What they didn't have was an easy way to ask how much carbon each plot took up. So we built the pipeline that answers it.</p>
+    <div class="case-figs">
+      <div class="case-fig"><b>~2 min</b><span>a full season, end to end, on a Raspberry Pi 5</span></div>
+      <div class="case-fig"><b>r = 0.986</b><span>per-plot agreement with the reference maps</span></div>
+      <div class="case-fig"><b>~500</b><span>automated tests guarding the math</span></div>
+      <div class="case-fig"><b>0</b><span>difference allowed from the frozen golden run</span></div>
+    </div>
+  </header>
+
+  <section class="case-body">
+    <div class="case-col">
+      <h2 class="case-h2">Why it had to exist</h2>
+      <p>Our partners measure carbon (and water) flux over field trials. Each day arrives as a file of 48 half-hour map layers on a 3 meter grid. Every pixel also carries a quality grade from 0 to 5. A season is more than 100 days of that. The plots themselves are small rectangles scattered across a big field.</p>
+      <p>The maps were beautiful. But the question a field scientist actually asks is plain: how much carbon did each plot take up over the whole season? And does one group of plots differ from another? Getting there meant stitching thousands of layers together by hand, and every person who did it might do it a little differently.</p>
+      <p>So we built one way to do it, written down in code, with tests that prove it gives the same answer every time.</p>
+    </div>
+  </section>
+
+  <section class="case-body light" id="season-build">
+    <div class="case-wide">
+      <h2 class="case-h2">Watch a season build</h2>
+      <p class="sp-intro">Here is the whole idea in one picture. It's a made-up field, generated in your browser when this page loaded. Press Play and a day flickers by, half hour by half hour, while the season total draws itself beside it. Then step through what the pipeline does with each map.</p>
+
+      <div class="sp-demo" id="sp-demo">
+        <div class="sp-head">
+          <span class="sp-synth">Synthetic data. No partner data is shown.</span>
+          <div class="sp-chips" role="group" aria-label="Pipeline stage">
+            <button type="button" class="sp-chip" data-stage="1" aria-pressed="true"><b>1</b>Half-hour map</button>
+            <button type="button" class="sp-chip" data-stage="2" aria-pressed="false"><b>2</b>Quality filter</button>
+            <button type="button" class="sp-chip" data-stage="3" aria-pressed="false"><b>3</b>Add up the season</button>
+            <button type="button" class="sp-chip" data-stage="4" aria-pressed="false"><b>4</b>Join to plots</button>
+          </div>
+        </div>
+
+        <div class="sp-main">
+          <div>
+            <div class="sp-mapwrap" id="sp-mapwrap"><canvas id="sp-map" role="img" aria-label="Synthetic flux map of a 120 meter field"></canvas></div>
+            <div class="sp-legend"><span id="sp-legend-lo">release</span><span class="sp-legend-bar" id="sp-legend-bar"></span><span id="sp-legend-hi">uptake</span></div>
+            <div class="sp-legend" id="sp-legend-mask" hidden><span><span class="sp-swatch"></span>left out by the filter</span></div>
+          </div>
+          <div>
+            <p class="sp-say" id="sp-say" aria-live="polite"></p>
+            <dl class="sp-read">
+              <div><dt>Day</dt><dd id="sp-r-day">1 of 110</dd></div>
+              <div><dt>Time</dt><dd id="sp-r-time">00:00</dd></div>
+              <div><dt id="sp-r-kept-label">Pixels kept</dt><dd id="sp-r-kept">All</dd></div>
+              <div><dt id="sp-r-total-label">Field mean so far</dt><dd id="sp-r-total">0 g C/m²</dd></div>
+            </dl>
+            <div class="sp-curvewrap" id="sp-curvewrap"><canvas id="sp-curve" role="img" aria-label="Season total so far, drawn day by day"></canvas></div>
+            <div class="sp-opts">
+              <div class="sp-seg" role="group" aria-label="Quality filter strength">
+                <span>FILTER</span>
+                <button type="button" data-mode="1" aria-pressed="true">Standard</button>
+                <button type="button" data-mode="2" aria-pressed="false">Strict</button>
+              </div>
+              <button type="button" class="sp-toggle" id="sp-foot" aria-pressed="false">Sensor footprint vs plot size</button>
+            </div>
+            <p class="sp-footnote" id="sp-footnote" hidden></p>
+          </div>
+        </div>
+
+        <div class="sp-controls">
+          <button type="button" class="sp-play" id="sp-play"><span aria-hidden="true">▶</span> <em id="sp-play-word" style="font-style:normal">Play</em></button>
+          <div class="sp-track">
+            <label for="sp-slider" class="sp-sr">Day of the season</label>
+            <input type="range" id="sp-slider" min="1" max="110" value="1" step="1">
+            <div class="sp-gaps" id="sp-gaps" aria-hidden="true"></div>
+          </div>
+          <output class="sp-dayout" id="sp-dayout" for="sp-slider">Day 1</output>
+        </div>
+        <noscript><p class="case-note">This demo needs JavaScript. The rest of the page reads fine without it.</p></noscript>
+        <p class="case-demo-caption">Grey ticks under the slider are days with no usable file: two never arrived, one was empty, one was unreadable and set aside. On those days the total stays flat. Nothing is invented to fill them. In this demo uptake counts as positive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-wide">
+      <h2 class="case-h2">The pipeline, in six steps</h2>
+      <p class="sp-intro">Each step has one job and hands a plain file to the next. That made every step testable on its own, which mattered a lot once AI tools were writing code inside them.</p>
+      <div class="case-diagram">
+        <svg viewBox="0 0 900 250" role="img" aria-label="Six steps: scan the delivery, read and filter, integrate over time, join to plots, write outputs, web app. A per-day cache loops from outputs back to integration. It runs as a command line tool, a desktop app, or a hosted demo on a Raspberry Pi 5.">
+          <defs>
+            <marker id="sp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0d1c36" /></marker>
+          </defs>
+          <g font-family="IBM Plex Mono, monospace" fill="#0d1c36">
+            <g>
+              <rect x="10" y="30" width="128" height="92" rx="10" fill="none" stroke="#9aa6ba" />
+              <text x="24" y="54" font-size="11" fill="#5a6880">01</text>
+              <text x="24" y="78" font-size="13" font-weight="600">Scan</text>
+              <text x="24" y="98" font-size="11" fill="#5a6880">which days are</text>
+              <text x="24" y="112" font-size="11" fill="#5a6880">here, which not</text>
+            </g>
+            <g>
+              <rect x="158" y="30" width="128" height="92" rx="10" fill="none" stroke="#9aa6ba" />
+              <text x="172" y="54" font-size="11" fill="#5a6880">02</text>
+              <text x="172" y="78" font-size="13" font-weight="600">Read + filter</text>
+              <text x="172" y="98" font-size="11" fill="#5a6880">quality grade,</text>
+              <text x="172" y="112" font-size="11" fill="#5a6880">two strengths</text>
+            </g>
+            <g>
+              <rect x="306" y="30" width="128" height="92" rx="10" fill="#0d1c36" />
+              <text x="320" y="54" font-size="11" fill="#87ceeb">03</text>
+              <text x="320" y="78" font-size="13" font-weight="600" fill="#fff">Integrate</text>
+              <text x="320" y="98" font-size="11" fill="#a9bad8">rate × 1,800 s,</text>
+              <text x="320" y="112" font-size="11" fill="#a9bad8">no gap filling</text>
+            </g>
+            <g>
+              <rect x="454" y="30" width="128" height="92" rx="10" fill="none" stroke="#9aa6ba" />
+              <text x="468" y="54" font-size="11" fill="#5a6880">04</text>
+              <text x="468" y="78" font-size="13" font-weight="600">Join to plots</text>
+              <text x="468" y="98" font-size="11" fill="#5a6880">plot means,</text>
+              <text x="468" y="112" font-size="11" fill="#5a6880">group tests</text>
+            </g>
+            <g>
+              <rect x="602" y="30" width="128" height="92" rx="10" fill="none" stroke="#9aa6ba" />
+              <text x="616" y="54" font-size="11" fill="#5a6880">05</text>
+              <text x="616" y="78" font-size="13" font-weight="600">Write outputs</text>
+              <text x="616" y="98" font-size="11" fill="#5a6880">tables, maps,</text>
+              <text x="616" y="112" font-size="11" fill="#5a6880">app data</text>
+            </g>
+            <g>
+              <rect x="750" y="30" width="128" height="92" rx="10" fill="none" stroke="#0d1c36" stroke-width="2" />
+              <text x="764" y="54" font-size="11" fill="#5a6880">06</text>
+              <text x="764" y="78" font-size="13" font-weight="600">Web app</text>
+              <text x="764" y="98" font-size="11" fill="#5a6880">map, compare,</text>
+              <text x="764" y="112" font-size="11" fill="#5a6880">download</text>
+            </g>
+            <g stroke="#0d1c36" stroke-width="1.5" fill="none" marker-end="url(#sp-arrow)">
+              <path d="M138 76h18" /><path d="M286 76h18" /><path d="M434 76h18" /><path d="M582 76h18" /><path d="M730 76h18" />
+              <path d="M666 122C666 168 370 168 370 124" stroke-dasharray="5 4" />
+            </g>
+            <text x="518" y="180" font-size="11" text-anchor="middle" fill="#38455e">per-day cache: a rerun reuses finished days</text>
+            <rect x="10" y="200" width="868" height="38" rx="10" fill="#16325c" />
+            <text x="444" y="224" font-size="12" text-anchor="middle" fill="#fff">Runs three ways: command line · desktop app · hosted demo on a Raspberry Pi 5</text>
+          </g>
+        </svg>
+      </div>
+      <div class="case-facts">
+        <div class="case-fact"><b>1. Scan the delivery</b><span>Before any math, list which days are present, missing or empty. A bad file is set aside with a reason, not silently skipped. You can't trust a total if you don't know what went into it.</span></div>
+        <div class="case-fact"><b>2. Read and filter</b><span>Read each day's layers and drop pixels below the chosen quality grade. Two settings, standard and strict, so a scientist can see how much the answer leans on the filter.</span></div>
+        <div class="case-fact"><b>3. Integrate over time</b><span>For every pixel, add up rate × 1,800 seconds across every half hour kept. No gap filling. A missing half hour adds nothing, and I'd rather report an honest number than a fuller guessed one.</span></div>
+        <div class="case-fact"><b>4. Join pixels to plots</b><span>A plot's value is the mean of the pixels it touches. Then adjust for position by comparing each plot with its neighbours, and compare groups with permutation tests (1,000 relabelings) plus a power check.</span></div>
+        <div class="case-fact"><b>5. Write the outputs</b><span>Season, weekly and time-of-day tables, season maps, and the data the app reads. A per-day cache means a rerun doesn't redo a day it already finished.</span></div>
+        <div class="case-fact"><b>6. Use it in the app</b><span>A web app with a library, add data, a check screen, processing, a map you can play, zoom and pan, findings, compare and downloads. Same engine underneath as the command line.</span></div>
+      </div>
+      <p class="case-note" style="margin-top:20px">Built in Python (rasterio, numpy, NetCDF) with a FastAPI server and a React and TypeScript front end.</p>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-col">
+      <h2 class="case-h2">The lesson I'll keep: know what your sensor can see</h2>
+      <p>The maps come on a 3 meter grid. That looks plenty sharp. But a pixel isn't a tiny camera looking straight down. Each value is smoothed over a much wider area than the cell it sits in, and the effective resolution works out to about 16 meters. Our plots were about 1.5 by 3 meters.</p>
+      <p>Turn on <strong>Sensor footprint vs plot size</strong> in the demo above and you'll see the problem. One footprint swallows a whole cluster of plots. So what happens when you compare plots one by one? Neighbours blur together before they ever reach a pixel. A plot-by-plot comparison simply can't resolve differences at that scale. That isn't a bug in the code. It's the measurement.</p>
+      <p>Which raised a harder question. If a comparison comes back quiet, is it quiet because nothing is there, or because the method is blind? We had to prove which. So we planted synthetic effects of 2 to 20% into the data and ran the whole pipeline again. It found them in 40 of 40 simulations. That's what let us say what the comparison could and couldn't rule out, instead of shrugging.</p>
+      <p>It's the same thing I learned flying instruments, honestly. Before you trust a reading, know what the instrument can actually sense.</p>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="case-col">
+      <h2 class="case-h2">Built with AI. Checked by people.</h2>
+      <p>I want to be explicit about this: we built the software with AI-assisted development. AI coding tools wrote a lot of it. That made a four-person team fast enough to deliver a full pipeline and app in one semester. It also meant we had to be careful in a new way.</p>
+      <p>The loud mistakes are easy. Code crashes, you fix it. The dangerous ones are quiet: code that runs, looks reasonable, and returns a plausible number that's wrong. So we kept a catalogue of every error the AI tools made and how we caught it. There were 11.</p>
+      <p>Then we made the gate strict.</p>
+      <div class="sp-gate">
+        <b>Every change must pass:</b><br>
+        about 500 automated tests<br>
+        a full rerun against a frozen golden run<br>
+        1.58 million JSON values · 6.3 million table cells<br>
+        <b>allowed difference: zero</b>
+      </div>
+      <p>And is the golden run itself right? We checked it against the sensor vendor's own reference maps. Pixel totals matched to float precision (2 × 10⁻⁶ in its units), and per-plot agreement came out at r = 0.986.</p>
+      <p>But tests only prove the numbers didn't move. They can't tell you a number means what you think it means. That's where the resolution lesson came from: not a failing test, but a person asking whether the answer made sense. Our team rule ended up being one line:</p>
+      <blockquote class="sp-quote">"Tests check the numbers. People check the meaning."</blockquote>
+      <h3 class="case-h3">Fast enough to run anywhere</h3>
+      <p>It runs three ways: from the command line, as a desktop app, and as a hosted demo on a Raspberry Pi 5. On that Pi, a full season takes about 2 minutes. With the per-day cache, about 40 seconds. A refactor partway through cut the cold run from about 200 seconds to about 120. Why a Pi? If it's quick on a credit-card computer, it's quick on whatever a scientist has on their desk.</p>
+    </div>
+  </section>
+
+  <section class="case-body light">
+    <div class="case-col">
+      <h2 class="case-h2">By the numbers</h2>
+      <p>"Measured" means counted or timed on the real build. "Setting" is a choice we made, not a result.</p>
+      <table class="case-table">
+        <thead><tr><th>What</th><th style="text-align:right">Figure</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Full season, end to end, Raspberry Pi 5</td><td class="num">~2 min</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Same season, rerun with the per-day cache</td><td class="num">~40 s</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Cold run, before and after a refactor</td><td class="num">~200 s → ~120 s</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Pixel totals vs the vendor's reference maps</td><td class="num">2 × 10⁻⁶</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Per-plot agreement with the reference</td><td class="num">r = 0.986</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Automated tests</td><td class="num">~500</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Golden run values compared on every change</td><td class="num">1.58M + 6.3M</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Planted effects (2 to 20%) the pipeline found</td><td class="num">40 of 40</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>AI tool errors catalogued, each with how we caught it</td><td class="num">11</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Relabelings per permutation test</td><td class="num">1,000</td><td><span class="case-tag">SETTING</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="case-honest">
+    <p><strong>How I built it.</strong> I led a four-person team and owned the architecture: how the work splits into steps, what each step promises the next, and what the tests have to prove before anything ships. We built the software with AI-assisted development and checked it as people. The partners aren't named here because the data belongs to them, and every map and curve in the demo on this page is synthetic.</p>
+  </section>
+
+  <div class="case-next">
+    <a href="proto-kit.html">← The PROTO kit</a>
+    <a href="how-i-build.html">Next: how I build →</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-copy">© 2026 Patrick Stolinski</div>
+    <div class="footer-logo">PS<span>.</span></div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/pstolinski" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+      <a href="https://github.com/pstolinski" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    </div>
+  </footer>
+
+  <script src="pipeline-demo.js"></script>
+</body>
+
+</html>
