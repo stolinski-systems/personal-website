@@ -114,7 +114,7 @@
   <section class="case-body light">
     <div class="case-wide">
       <h2 class="case-h2">Meet the brain</h2>
-      <p>Every PROTO robot runs on one brain. It's a custom board our PCB lead designed around an RP2040 microcontroller, running CircuitPython, in a housing we 3D print ourselves. Tap any part to see what it does and why it's there.</p>
+      <p>Every PROTO robot runs on one brain, which is a custom board our PCB lead designed around an RP2040 microcontroller. It runs CircuitPython and sits in a housing that we 3D print ourselves. Tap any part to see what it does and why it's there.</p>
       <div class="b-wrap">
         <div>
           <div class="b-stage" id="brain">
@@ -170,7 +170,7 @@
     <div class="case-wide">
       <h2 class="case-h2">From blocks to a moving robot</h2>
       <div class="case-col" style="margin:0">
-        <p>Students code with drag-and-drop blocks. The blocks write real Python, and a student can open the code view to see what their blocks became. They start with blocks and grow into the real thing.</p>
+        <p>Students code with drag-and-drop blocks, and the blocks write real Python. A student can open the code view to see what their blocks became, so they start with blocks and grow into the real thing.</p>
       </div>
       <ol class="path" aria-label="The path from a student's blocks to a moving robot">
         <li><b>Blocks</b><span>Drag and drop. No typing in a first lesson.</span></li>
@@ -180,10 +180,10 @@
         <li class="end"><b>Robot moves</b><span>The robot drives.</span></li>
       </ol>
       <div class="case-facts" style="margin-top:36px">
-        <div class="case-fact"><b>Upload is just a file</b><span>The brain shows up as a USB drive, so sending a program is copying a file. There is no driver to install on a school laptop. On iPad, our iOS app does the sending.</span></div>
-        <div class="case-fact"><b>Practice works offline</b><span>A sandbox runs the student's Python in the browser with no robot and no internet, so a lesson doesn't depend on school Wi-Fi.</span></div>
+        <div class="case-fact"><b>Upload is just a file</b><span>The brain shows up as a USB drive, so sending a program is the same as copying a file and there is no driver to install on a school laptop. On an iPad, our iOS app does the sending.</span></div>
+        <div class="case-fact"><b>Practice works offline</b><span>A sandbox runs the student's Python in the browser with no robot and no internet, so a lesson doesn't depend on the school's Wi-Fi.</span></div>
         <div class="case-fact"><b>Built for older iPads</b><span>Our intro video ships as H.264 because a 16 MB WebP stuttered on a 7th generation iPad, and classroom iPads are often older ones.</span></div>
-        <div class="case-fact"><b>Open to look at</b><span>The learning app is at learn.protorobotics.org. A teacher can look through a lesson before buying anything.</span></div>
+        <div class="case-fact"><b>Open to look at</b><span>The learning app is at learn.protorobotics.org, so a teacher can look through a lesson before buying anything.</span></div>
       </div>
     </div>
   </section>
@@ -192,13 +192,13 @@
     <div class="case-wide case-split">
       <div>
         <h2 class="case-h2">Build instructions that run on a school iPad</h2>
-        <p>Classroom tablets are usually older, and most 3D viewers expect a new one. So we built our own step-by-step 3D build viewer for a school iPad running on battery. It's about 18 KB of JavaScript with no 3D library, it asks for the low-power GPU, and it only draws when something changes.</p>
+        <p>Classroom tablets are usually older, and most 3D viewers expect a new one, so we built our own step-by-step 3D build viewer for a school iPad running on battery. It is about 18 KB of JavaScript with no 3D library, it asks for the low-power GPU, and it only draws when something changes.</p>
         <p>The tool works out which direction each part should slide in from by casting rays from about 1,500 points on the part, so a piece always comes in from a side you can reach. It finds the build order by taking the finished model apart and reversing the steps.</p>
         <p class="case-note">The animation is a tractor from the same kit, assembled the way the viewer shows it.</p>
       </div>
       <div>
         <video class="kit-video" src="media/kit-tractor-assembly.mp4" poster="media/kit-tractor-poster.jpg" muted playsinline controls loop preload="metadata" width="800" height="600" aria-label="Animation of a tractor model being assembled step by step from kit parts"></video>
-        <p class="case-demo-caption">We chose a LEGO-compatible building system because it's versatile. The same box builds a car, a crane or a tractor.</p>
+        <p class="case-demo-caption">We chose a LEGO-compatible building system because of how versatile it is. The same kit builds a car, a crane or a tractor.</p>
       </div>
     </div>
   </section>
@@ -222,10 +222,10 @@
       <h2 class="case-h2">My part</h2>
       <p style="max-width:760px">I don't design the board, the app or the CAD parts. Our PCB lead, software lead and mechanical lead do that, and I lead all of them into creating one product. That means deciding what ships together, running our design cycles, and making sure everything gets tested before a classroom sees it.</p>
       <div class="case-facts">
-        <div class="case-fact"><b>Design cycles</b><span>A design cycle is a full overhaul of the product: board revision, box, app, curriculum and instructions together. The product has to freeze while we verify it, so nothing new goes in during testing.</span></div>
-        <div class="case-fact"><b>We test it ourselves first</b><span>Before a classroom sees it, someone on our team follows the lesson plan cold, the way a teacher would. Classrooms are for validation. We want to find the obvious problems ourselves.</span></div>
-        <div class="case-fact"><b>Measure the real thing</b><span>The motor datasheet says 440 rpm. Ours measured about 280, so that's what the simulator uses. Otherwise a lesson would promise a distance the robot can't drive.</span></div>
-        <div class="case-fact"><b>Take work off the teacher</b><span>At a school session last summer, the biggest slowdown was sorting small parts. So we're redesigning the box so parts come sorted and are easy to put back.</span></div>
+        <div class="case-fact"><b>Design cycles</b><span>A design cycle is a full overhaul of the product, which means the board revision, box, app, curriculum and instructions all together. The product has to freeze while we verify it, so nothing new goes in during testing.</span></div>
+        <div class="case-fact"><b>We test it ourselves first</b><span>Before a classroom sees it, someone on our team follows the lesson plan cold, the way a teacher would. We want to find the obvious problems ourselves and use classrooms for validation.</span></div>
+        <div class="case-fact"><b>Measure the real thing</b><span>The motor datasheet says 440 rpm, but ours measured about 280, so that is what the simulator uses. Otherwise a lesson would promise a distance that the robot can't drive.</span></div>
+        <div class="case-fact"><b>Take work off the teacher</b><span>At a school session last summer, the biggest slowdown was sorting small parts, so we are redesigning the box so that parts come sorted and are easy to put back.</span></div>
         <div class="case-fact"><b>First classroom pilot</b><span>This spring we're running our first classroom pilot in partnership with the Archdiocese of Omaha. It is one 3rd-grade class of 16 students, from February through March 2027, over about nine class periods.</span></div>
         <div class="case-fact"><b>The team</b><span>A 14-person core team inside a student organization of 40+ members. We now have 10 prototype kits of our own hardware, and we're funded by a $70K pre-seed round with Invest Nebraska and other investors, plus earlier grants.</span></div>
       </div>

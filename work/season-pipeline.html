@@ -98,7 +98,7 @@
   <section class="case-body">
     <div class="case-col">
       <h2 class="case-h2">The problem</h2>
-      <p>Our partners measure carbon (and water) flux over field trials. Each day comes as a file of 48 half-hour map layers on a 3 meter grid, and every pixel has a quality grade from 0 to 5. A season is more than 100 days of that. The plots are small rectangles spread across a big field.</p>
+      <p>Our partners measure carbon (and water) flux over their field trials. Each day comes as a file of 48 half-hour map layers on a 3 meter grid, where every pixel has a quality grade from 0 to 5, and a season is more than 100 days of that. The plots are small rectangles spread across a big field.</p>
       <p>The question they care about is simpler than the data. How much carbon did each plot take up over the whole season, and does one group of plots differ from another? Answering that by hand meant stitching thousands of layers together, and two people could do it two different ways.</p>
       <p>So we wrote one way to do it in code, with tests that show it gives the same answer every time.</p>
     </div>
@@ -227,7 +227,7 @@
       <div class="case-facts">
         <div class="case-fact"><b>1. Scan the delivery</b><span>Before any math, list which days are present, missing or empty. A bad file is set aside with a reason instead of being skipped silently, so we always know what went into a total.</span></div>
         <div class="case-fact"><b>2. Read and filter</b><span>Read each day's layers and drop pixels below the chosen quality grade. There are two settings, standard and strict, so a scientist can see how much the answer depends on the filter.</span></div>
-        <div class="case-fact"><b>3. Integrate over time</b><span>For every pixel, add up rate × 1,800 seconds across every half hour kept. We don't fill gaps. A missing half hour adds nothing to the total.</span></div>
+        <div class="case-fact"><b>3. Integrate over time</b><span>For every pixel, add up rate × 1,800 seconds across every half hour kept. We don't fill gaps, so a missing half hour adds nothing to the total.</span></div>
         <div class="case-fact"><b>4. Join pixels to plots</b><span>A plot's value is the mean of the pixels it touches. Then adjust for position by comparing each plot with its neighbours, and compare groups with permutation tests (1,000 relabelings) plus a power check.</span></div>
         <div class="case-fact"><b>5. Write the outputs</b><span>Season, weekly and time-of-day tables, season maps, and the data the app reads. A per-day cache means a rerun doesn't redo a day it already finished.</span></div>
         <div class="case-fact"><b>6. Use it in the app</b><span>A web app with a library, data upload, a check screen, processing, a map you can play, zoom and pan, findings, comparisons and downloads. It runs the same engine as the command line.</span></div>
@@ -240,7 +240,7 @@
     <div class="case-col">
       <h2 class="case-h2">What we learned about the sensor's resolution</h2>
       <p>The maps come on a 3 meter grid, which looks sharp. But each value is smoothed over a wider area than its own cell, and the effective resolution works out to about 16 meters. Our plots were about 1.5 by 3 meters.</p>
-      <p>Turn on <strong>Sensor footprint vs plot size</strong> in the demo above and you can see the problem. One footprint covers a whole cluster of plots. Neighboring plots blur together, so a plot-by-plot comparison can't resolve differences at that scale. That's a limit of the measurement. The code was doing what it should.</p>
+      <p>Turn on <strong>Sensor footprint vs plot size</strong> in the demo above and you can see the problem. One footprint covers a whole cluster of plots and neighboring plots blur together, so a plot-by-plot comparison can't resolve differences at that scale. That is a limit of the measurement, and the code was doing what it should.</p>
       <p>That raised a harder question. If a comparison shows no difference, is that because nothing is there, or because the method can't see it? To find out, we planted synthetic effects of 2 to 20% in the data and ran the whole pipeline again. It found them in 40 of 40 simulations, so we could tell our partners what the comparison could and couldn't rule out.</p>
     </div>
   </section>
@@ -248,7 +248,7 @@
   <section class="case-body">
     <div class="case-col">
       <h2 class="case-h2">Built with AI-assisted development</h2>
-      <p>We built this software with AI-assisted development. (The point of the course was to use AI as much as possible.) AI coding tools wrote a lot of the code, which let four people deliver a full pipeline and app in one semester. It also meant we had to check the work carefully.</p>
+      <p>We built this software with AI-assisted development (the point of the course was to use AI as much as possible). AI coding tools wrote a lot of the code, which let four people deliver a full pipeline and app in one semester, but it also meant we had to check the work carefully.</p>
       <p>A crash is easy to catch. What worried us more was code that ran fine and returned a reasonable-looking number that was wrong, so we kept a list of every error the AI tools made and how we caught it. There were 11.</p>
       <p>So every change has to pass a strict check before it goes in:</p>
       <div class="sp-gate">
@@ -259,7 +259,7 @@
         <b>allowed difference: zero</b>
       </div>
       <p>To make sure the golden run itself was right, we checked it against the sensor vendor's reference maps. Pixel totals matched to float precision (2 × 10⁻⁶ in its units) and per-plot agreement was r = 0.986.</p>
-      <p>Tests only show that the numbers didn't change. They can't tell you whether a number means what you think it means. The resolution problem above wasn't caught by a test. It was caught by a person asking whether the answer made sense. Our team rule became:</p>
+      <p>Tests only show that the numbers didn't change, and they can't tell you whether a number means what you think it means. The resolution problem above was caught by a person asking whether the answer made sense, and not by a test. Our team rule became:</p>
       <blockquote class="sp-quote">"Tests check the numbers. People check the meaning."</blockquote>
       <h3 class="case-h3">Run time</h3>
       <p>It runs three ways: from the command line, as a desktop app, and as a hosted demo on a Raspberry Pi 5. On that Pi a full season takes about 2 minutes, or about 40 seconds with the per-day cache. A refactor partway through cut the cold run from about 200 seconds to about 120. We host the demo on a Pi because if it's fast there, it's fast on a normal laptop.</p>

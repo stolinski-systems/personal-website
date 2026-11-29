@@ -131,7 +131,7 @@
       <h2 class="case-h2">Why I work this way</h2>
       <p>AI tools can write a feature in a few minutes, and they can write a mistake just as quickly. Because of that, I spend most of my time making sure I know what changed, why it changed, and how to undo it.</p>
       <p>The Secretary General is how I keep track of all of that. It takes a request, runs the work, tests it, and only ships it if the tests pass.</p>
-      <p>Its unit of work is a <strong>mission</strong>: one repository, one request, one guardrail profile and one AI coding session. A mission is small enough to review and small enough to undo. A bigger request becomes several missions.</p>
+      <p>Its unit of work is a <strong>mission</strong>, which is one repository, one request, one guardrail profile and one AI coding session. A mission is small enough to review and small enough to undo, so a bigger request becomes several missions.</p>
     </div>
   </section>
 
@@ -184,11 +184,11 @@
       <h2 class="case-h2">The rules</h2>
       <p>Each of these is a decision I wrote down with its reasons. If I change one, I write a new decision that says what changed and why.</p>
       <div class="case-facts">
-        <div class="case-fact"><b>Approve before any code</b><span>A teammate's request first gets a read-only pass that drafts the plan: what changes, how, which files, and a risk label. I approve it in one tap from an email. My own requests skip the draft because submitting them is the approval.</span></div>
-        <div class="case-fact"><b>Tests run on every change</b><span>Typecheck and tests run on every change. If they pass, the change is committed and goes live in about five minutes. If they fail, the mission stops and emails me the failure. Nothing gets to skip this.</span></div>
-        <div class="case-fact"><b>Every change can be undone</b><span>Anything that ships gets a revert button, and a mission isn't done until its undo works. That's what makes it safe to approve work before it's written.</span></div>
-        <div class="case-fact"><b>Risk labels</b><span>Changes to database migrations, sign-in and payments get a red label. Changes to deploy scripts, credentials and the agents' own permissions get a guardrail label, which is the loudest warning and leads the email. The labels don't decide anything. I make every go or no-go call.</span></div>
-        <div class="case-fact"><b>Limit what it can do</b><span>The agent box holds almost nothing worth stealing. Production machines pull their own updates with read-only keys, and team sessions run as separate users. I would rather limit what a process can do than trust what it was told.</span></div>
+        <div class="case-fact"><b>Approve before any code</b><span>A teammate's request first gets a read-only pass that drafts the plan (what changes, how, which files, and a risk label), and I approve it in one tap from an email. My own requests skip the draft because submitting them is the approval.</span></div>
+        <div class="case-fact"><b>Tests run on every change</b><span>Typecheck and tests run on every change. If they pass, the change is committed and goes live in about five minutes, and if they fail, the mission stops and emails me the failure. Nothing gets to skip this.</span></div>
+        <div class="case-fact"><b>Every change can be undone</b><span>Anything that ships gets a revert button, and a mission isn't done until its undo works. That is what makes it safe to approve work before it is written.</span></div>
+        <div class="case-fact"><b>Risk labels</b><span>Changes to database migrations, sign-in and payments get a red label. Changes to deploy scripts, credentials and the agents' own permissions get a guardrail label, which is the loudest warning and leads the email. The labels don't decide anything, because I make every go or no-go call.</span></div>
+        <div class="case-fact"><b>Limit what it can do</b><span>The agent box holds almost nothing worth stealing. Production machines pull their own updates with read-only keys, and team sessions run as separate users, because I would rather limit what a process can do than trust what it was told.</span></div>
         <div class="case-fact"><b>Every commit says why</b><span>Commits carry a Why: line and a Requested-by: line, so the history shows who asked for a change and what they were trying to fix.</span></div>
         <div class="case-fact"><b>Cheapest model by default</b><span>Each run picks a model from a price ladder, and the default is the cheapest one. Using a heavier model is a choice I make one run at a time.</span></div>
       </div>
@@ -198,8 +198,8 @@
   <section class="case-body light">
     <div class="case-col">
       <h2 class="case-h2">It also looks after the kiosks</h2>
-      <p>The same system looks after PROTO's Raspberry Pi kiosks. Every 30 minutes it checks each one, cleans up what's safe to clean, and flags what needs a person. Each morning I get one digest. If a kiosk needs a code fix, that fix goes through a mission like everything else.</p>
-      <p>I used it to build <a href="proto-connect.html">PROTO Connect</a>, the kiosk software and a semester course project. The whole thing runs on one Raspberry Pi 5, and it has to recover from a power cut without me.</p>
+      <p>The same system looks after PROTO's Raspberry Pi kiosks. Every 30 minutes it checks each one, cleans up what is safe to clean, and flags what needs a person, and each morning I get one digest. If a kiosk needs a code fix, that fix goes through a mission like everything else.</p>
+      <p>I used it to build <a href="proto-connect.html">PROTO Connect</a>, the kiosk software and a semester course project. The whole system runs on one Raspberry Pi 5, and it has to recover from a power cut by itself.</p>
     </div>
   </section>
 
