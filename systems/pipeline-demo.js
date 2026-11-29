@@ -257,7 +257,7 @@
   }
 
   const SAY = {
-    1: 'Half-hour map. One of 48 a day. Blue is carbon going in while the sun is up. Sand is the field breathing out at night.',
+    1: 'Half-hour map. One of 48 a day. Blue is carbon taken up during the day. Sand is carbon released at night.',
     2: 'Quality filter. Every pixel carries a grade from 0 to 5. Low grades go grey and are left out. Strict leaves out more.',
     3: 'Add up the season. Each pixel adds rate × 1,800 seconds for every half hour it kept. A missing half hour adds nothing.',
     4: 'Join to plots. Each small rectangle is a plot, and it takes the mean of the pixels it touches.'
@@ -554,7 +554,7 @@
     state.foot = !state.foot;
     footBtn.setAttribute('aria-pressed', String(state.foot));
     footNote.hidden = !state.foot;
-    footNote.textContent = 'One ~16 m footprint covers about ' + inFoot.length + ' of these 1.5 × 3 m plots. Neighbours blur together before they ever reach a pixel, so the sensor cannot tell them apart.';
+    footNote.textContent = 'One ~16 m footprint covers about ' + inFoot.length + ' of these 1.5 × 3 m plots. Neighboring plots blur together, so the sensor cannot tell them apart.';
     setLegend();
     draw();
   });

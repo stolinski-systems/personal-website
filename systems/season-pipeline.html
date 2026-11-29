@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A season-aggregation pipeline · Patrick Stolinski</title>
   <meta name="description"
-    content="How a four-person student team turned thousands of half-hour carbon flux maps from field trials into one honest season total per plot, and what the sensor taught us about resolution.">
+    content="A class project with industry partners: software that turns a season of half-hour carbon flux maps into one total per plot. Built with AI-assisted development and checked against a frozen reference run.">
   <meta property="og:title" content="A season-aggregation pipeline · Patrick Stolinski">
-  <meta property="og:description" content="Thousands of half-hour flux maps in, one honest number per plot out. Built with AI-assisted development, checked by people.">
+  <meta property="og:description" content="Software that turns a season of half-hour carbon flux maps into one total per plot. Built by a four-person team with AI-assisted development.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,29 +86,29 @@
 
   <header class="case-hero">
     <div class="kicker">CASE STUDY · A SEASON-AGGREGATION PIPELINE</div>
-    <h1 class="case-title">Thousands of half‑hour maps in. One honest number per plot out.</h1>
-    <p class="case-lede">This fall I led a four-person team in an Applied AI course, working for industry partners who are leaders in their respective fields. They had carbon flux maps from field trials, every half hour, all season. What they didn't have was an easy way to ask how much carbon each plot took up. So we built the pipeline that answers it.</p>
+    <h1 class="case-title">Turning a season of half-hour carbon flux maps into one total per plot</h1>
+    <p class="case-lede">This fall I worked on a four-person team in an Applied AI course, with industry partners who are leaders in their respective fields. They had carbon flux maps from field trials, one every half hour, all season. They didn't have an easy way to see how much carbon each plot took up over the season. We built the software that does that.</p>
     <div class="case-figs">
       <div class="case-fig"><b>~2 min</b><span>a full season, end to end, on a Raspberry Pi 5</span></div>
       <div class="case-fig"><b>r = 0.986</b><span>per-plot agreement with the reference maps</span></div>
-      <div class="case-fig"><b>~500</b><span>automated tests guarding the math</span></div>
+      <div class="case-fig"><b>~500</b><span>automated tests on the math</span></div>
       <div class="case-fig"><b>0</b><span>difference allowed from the frozen golden run</span></div>
     </div>
   </header>
 
   <section class="case-body">
     <div class="case-col">
-      <h2 class="case-h2">Why it had to exist</h2>
-      <p>Our partners measure carbon (and water) flux over field trials. Each day arrives as a file of 48 half-hour map layers on a 3 meter grid. Every pixel also carries a quality grade from 0 to 5. A season is more than 100 days of that. The plots themselves are small rectangles scattered across a big field.</p>
-      <p>The maps were beautiful. But the question a field scientist actually asks is plain: how much carbon did each plot take up over the whole season? And does one group of plots differ from another? Getting there meant stitching thousands of layers together by hand, and every person who did it might do it a little differently.</p>
-      <p>So we built one way to do it, written down in code, with tests that prove it gives the same answer every time.</p>
+      <h2 class="case-h2">The problem</h2>
+      <p>Our partners measure carbon (and water) flux over field trials. Each day comes as a file of 48 half-hour map layers on a 3 meter grid, and every pixel has a quality grade from 0 to 5. A season is more than 100 days of that. The plots are small rectangles spread across a big field.</p>
+      <p>The question they care about is simpler. How much carbon did each plot take up over the whole season, and does one group of plots differ from another? Answering it by hand meant stitching thousands of layers together, and two people could do it two different ways.</p>
+      <p>So we wrote one way to do it in code, with tests that show it gives the same answer every time.</p>
     </div>
   </section>
 
   <section class="case-body light" id="season-build">
     <div class="case-wide">
       <h2 class="case-h2">Watch a season build</h2>
-      <p class="sp-intro">Here is the whole idea in one picture. It's a made-up field, generated in your browser when this page loaded. Press Play and a day flickers by, half hour by half hour, while the season total draws itself beside it. Then step through what the pipeline does with each map.</p>
+      <p class="sp-intro">This demo uses a made-up field generated in your browser. Press Play to watch a day go by half hour by half hour while the season total builds beside it. Then step through what the pipeline does with each map.</p>
 
       <div class="sp-demo" id="sp-demo">
         <div class="sp-head">
@@ -158,7 +158,7 @@
           <output class="sp-dayout" id="sp-dayout" for="sp-slider">Day 1</output>
         </div>
         <noscript><p class="case-note">This demo needs JavaScript. The rest of the page reads fine without it.</p></noscript>
-        <p class="case-demo-caption">Grey ticks under the slider are days with no usable file: two never arrived, one was empty, one was unreadable and set aside. On those days the total stays flat. Nothing is invented to fill them. In this demo uptake counts as positive.</p>
+        <p class="case-demo-caption">Grey ticks under the slider are days with no usable file. Two never arrived, one was empty, and one was unreadable and set aside. On those days the total stays flat, because we don't fill gaps in. In this demo uptake counts as positive.</p>
       </div>
     </div>
   </section>
@@ -166,7 +166,7 @@
   <section class="case-body">
     <div class="case-wide">
       <h2 class="case-h2">The pipeline, in six steps</h2>
-      <p class="sp-intro">Each step has one job and hands a plain file to the next. That made every step testable on its own, which mattered a lot once AI tools were writing code inside them.</p>
+      <p class="sp-intro">Each step has one job and hands a plain file to the next. That made every step testable by itself, which mattered because AI tools were writing a lot of the code.</p>
       <div class="case-diagram">
         <svg viewBox="0 0 900 250" role="img" aria-label="Six steps: scan the delivery, read and filter, integrate over time, join to plots, write outputs, web app. A per-day cache loops from outputs back to integration. It runs as a command line tool, a desktop app, or a hosted demo on a Raspberry Pi 5.">
           <defs>
@@ -226,12 +226,12 @@
         </svg>
       </div>
       <div class="case-facts">
-        <div class="case-fact"><b>1. Scan the delivery</b><span>Before any math, list which days are present, missing or empty. A bad file is set aside with a reason, not silently skipped. You can't trust a total if you don't know what went into it.</span></div>
-        <div class="case-fact"><b>2. Read and filter</b><span>Read each day's layers and drop pixels below the chosen quality grade. Two settings, standard and strict, so a scientist can see how much the answer leans on the filter.</span></div>
-        <div class="case-fact"><b>3. Integrate over time</b><span>For every pixel, add up rate × 1,800 seconds across every half hour kept. No gap filling. A missing half hour adds nothing, and I'd rather report an honest number than a fuller guessed one.</span></div>
+        <div class="case-fact"><b>1. Scan the delivery</b><span>Before any math, list which days are present, missing or empty. A bad file is set aside with a reason instead of being skipped silently, so we always know what went into a total.</span></div>
+        <div class="case-fact"><b>2. Read and filter</b><span>Read each day's layers and drop pixels below the chosen quality grade. There are two settings, standard and strict, so a scientist can see how much the answer depends on the filter.</span></div>
+        <div class="case-fact"><b>3. Integrate over time</b><span>For every pixel, add up rate × 1,800 seconds across every half hour kept. We don't fill gaps. A missing half hour adds nothing to the total.</span></div>
         <div class="case-fact"><b>4. Join pixels to plots</b><span>A plot's value is the mean of the pixels it touches. Then adjust for position by comparing each plot with its neighbours, and compare groups with permutation tests (1,000 relabelings) plus a power check.</span></div>
         <div class="case-fact"><b>5. Write the outputs</b><span>Season, weekly and time-of-day tables, season maps, and the data the app reads. A per-day cache means a rerun doesn't redo a day it already finished.</span></div>
-        <div class="case-fact"><b>6. Use it in the app</b><span>A web app with a library, add data, a check screen, processing, a map you can play, zoom and pan, findings, compare and downloads. Same engine underneath as the command line.</span></div>
+        <div class="case-fact"><b>6. Use it in the app</b><span>A web app with a library, data upload, a check screen, processing, a map you can play, zoom and pan, findings, comparisons and downloads. It runs the same engine as the command line.</span></div>
       </div>
       <p class="case-note" style="margin-top:20px">Built in Python (rasterio, numpy, NetCDF) with a FastAPI server and a React and TypeScript front end.</p>
     </div>
@@ -239,20 +239,19 @@
 
   <section class="case-body light">
     <div class="case-col">
-      <h2 class="case-h2">The lesson I'll keep: know what your sensor can see</h2>
-      <p>The maps come on a 3 meter grid. That looks plenty sharp. But a pixel isn't a tiny camera looking straight down. Each value is smoothed over a much wider area than the cell it sits in, and the effective resolution works out to about 16 meters. Our plots were about 1.5 by 3 meters.</p>
-      <p>Turn on <strong>Sensor footprint vs plot size</strong> in the demo above and you'll see the problem. One footprint swallows a whole cluster of plots. So what happens when you compare plots one by one? Neighbours blur together before they ever reach a pixel. A plot-by-plot comparison simply can't resolve differences at that scale. That isn't a bug in the code. It's the measurement.</p>
-      <p>Which raised a harder question. If a comparison comes back quiet, is it quiet because nothing is there, or because the method is blind? We had to prove which. So we planted synthetic effects of 2 to 20% into the data and ran the whole pipeline again. It found them in 40 of 40 simulations. That's what let us say what the comparison could and couldn't rule out, instead of shrugging.</p>
-      <p>It's the same thing I learned flying instruments, honestly. Before you trust a reading, know what the instrument can actually sense.</p>
+      <h2 class="case-h2">What we learned about the sensor's resolution</h2>
+      <p>The maps come on a 3 meter grid, which looks sharp. But each value is smoothed over a wider area than its own cell, and the effective resolution works out to about 16 meters. Our plots were about 1.5 by 3 meters.</p>
+      <p>Turn on <strong>Sensor footprint vs plot size</strong> in the demo above and you can see the problem. One footprint covers a whole cluster of plots. Neighboring plots blur together, so a plot-by-plot comparison can't resolve differences at that scale. That's a limit of the measurement. The code was doing what it should.</p>
+      <p>That raised a harder question. If a comparison shows no difference, is that because nothing is there, or because the method can't see it? To find out, we planted synthetic effects of 2 to 20% in the data and ran the whole pipeline again. It found them in 40 of 40 simulations, so we could tell our partners what the comparison could and couldn't rule out.</p>
     </div>
   </section>
 
   <section class="case-body">
     <div class="case-col">
-      <h2 class="case-h2">Built with AI. Checked by people.</h2>
-      <p>I want to be explicit about this: we built the software with AI-assisted development. AI coding tools wrote a lot of it. That made a four-person team fast enough to deliver a full pipeline and app in one semester. It also meant we had to be careful in a new way.</p>
-      <p>The loud mistakes are easy. Code crashes, you fix it. The dangerous ones are quiet: code that runs, looks reasonable, and returns a plausible number that's wrong. So we kept a catalogue of every error the AI tools made and how we caught it. There were 11.</p>
-      <p>Then we made the gate strict.</p>
+      <h2 class="case-h2">Built with AI-assisted development</h2>
+      <p>We built this software with AI-assisted development. (The point of the course was to use AI as much as possible.) AI coding tools wrote a lot of the code, which let four people deliver a full pipeline and app in one semester. It also meant we had to check the work carefully.</p>
+      <p>A crash is easy to catch. The mistakes that worried us were code that ran fine and returned a reasonable-looking number that was wrong. We kept a list of every error the AI tools made and how we caught it. There were 11.</p>
+      <p>So every change has to pass a strict check before it goes in:</p>
       <div class="sp-gate">
         <b>Every change must pass:</b><br>
         about 500 automated tests<br>
@@ -260,18 +259,18 @@
         1.58 million JSON values · 6.3 million table cells<br>
         <b>allowed difference: zero</b>
       </div>
-      <p>And is the golden run itself right? We checked it against the sensor vendor's own reference maps. Pixel totals matched to float precision (2 × 10⁻⁶ in its units), and per-plot agreement came out at r = 0.986.</p>
-      <p>But tests only prove the numbers didn't move. They can't tell you a number means what you think it means. That's where the resolution lesson came from: not a failing test, but a person asking whether the answer made sense. Our team rule ended up being one line:</p>
+      <p>To make sure the golden run itself was right, we checked it against the sensor vendor's reference maps. Pixel totals matched to float precision (2 × 10⁻⁶ in its units) and per-plot agreement was r = 0.986.</p>
+      <p>Tests only show that the numbers didn't change. They can't tell you whether a number means what you think it means. The resolution problem above wasn't caught by a test. It was caught by a person asking whether the answer made sense. Our team rule became:</p>
       <blockquote class="sp-quote">"Tests check the numbers. People check the meaning."</blockquote>
-      <h3 class="case-h3">Fast enough to run anywhere</h3>
-      <p>It runs three ways: from the command line, as a desktop app, and as a hosted demo on a Raspberry Pi 5. On that Pi, a full season takes about 2 minutes. With the per-day cache, about 40 seconds. A refactor partway through cut the cold run from about 200 seconds to about 120. Why a Pi? If it's quick on a credit-card computer, it's quick on whatever a scientist has on their desk.</p>
+      <h3 class="case-h3">Run time</h3>
+      <p>It runs three ways: from the command line, as a desktop app, and as a hosted demo on a Raspberry Pi 5. On that Pi a full season takes about 2 minutes, or about 40 seconds with the per-day cache. A refactor partway through cut the cold run from about 200 seconds to about 120. We host the demo on a Pi because if it's fast there, it's fast on a normal laptop.</p>
     </div>
   </section>
 
   <section class="case-body light">
     <div class="case-col">
       <h2 class="case-h2">By the numbers</h2>
-      <p>"Measured" means counted or timed on the real build. "Setting" is a choice we made, not a result.</p>
+      <p>"Measured" means counted or timed on the real build. "Setting" is a choice we made.</p>
       <table class="case-table">
         <thead><tr><th>What</th><th style="text-align:right">Figure</th><th>Status</th></tr></thead>
         <tbody>
@@ -291,7 +290,7 @@
   </section>
 
   <section class="case-honest">
-    <p><strong>How I built it.</strong> I led a four-person team and owned the architecture: how the work splits into steps, what each step promises the next, and what the tests have to prove before anything ships. We built the software with AI-assisted development and checked it as people. The partners aren't named here because the data belongs to them, and every map and curve in the demo on this page is synthetic.</p>
+    <p><strong>About this page.</strong> This was a team project and I was one of four people on it. We built the software with AI-assisted development and checked it ourselves. The partners aren't named here because the data is theirs, and everything in the demo on this page is synthetic.</p>
   </section>
 
   <div class="case-next">

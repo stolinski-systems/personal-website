@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PROTO Connect and the Kiosks · Patrick Stolinski</title>
   <meta name="description"
-    content="How a student team replaced five disconnected tools with one operations platform and a fleet of Raspberry Pi kiosks for inventory, time and printing.">
+    content="PROTO Connect is the system the PROTO Robotics team runs on: inventory, finance, tasks and communications, with Raspberry Pi kiosks in the lab. Try the kiosk checkout demo.">
   <meta property="og:title" content="PROTO Connect and the Kiosks · Patrick Stolinski">
-  <meta property="og:description" content="Five tools became one. Serialized inventory, badge-in kiosks and a Pi fleet, built so a small team could do more.">
+  <meta property="og:description" content="The system our student team runs on, and the Raspberry Pi kiosks that go with it. Try the kiosk.">
   <meta property="og:image" content="https://patrickstolinski.com/img/teammanager.jpg">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,8 +69,8 @@
 
   <header class="case-hero">
     <div class="kicker">CASE STUDY · PROTO CONNECT AND THE KIOSKS</div>
-    <h1 class="case-title">Five tools became one, so a student team could run like a real shop.</h1>
-    <p class="case-lede">PROTO builds robotics kits with a volunteer team and no operations staff. Every hour someone spent hunting for a kit or rebuilding a spreadsheet was an hour not spent on the product. So I built the operations system myself: one platform, one sign-in, and a fleet of Raspberry Pi kiosks on the shop floor.</p>
+    <h1 class="case-title">PROTO Connect: the system our team runs on</h1>
+    <p class="case-lede">PROTO is a student team, so we don't have an operations staff. Every hour someone spends hunting for a kit or fixing a spreadsheet is an hour we don't spend on the product. I built PROTO Connect to fix that. It's one place for inventory, finance, tasks and communications, with Raspberry Pi kiosks in the lab for checking things out.</p>
     <div class="case-figs">
       <div class="case-fig"><b>5 → 1</b><span>legacy systems replaced by one platform</span></div>
       <div class="case-fig"><b>204</b><span>database tables across 15 schemas</span></div>
@@ -81,9 +81,9 @@
 
   <section class="case-body">
     <div class="case-col">
-      <h2 class="case-h2">Why it had to exist</h2>
-      <p>When I started, PROTO ran on three separate small web apps. Each kept its own database. They were stitched together with a shared cookie, and one app read another app's database file directly. The desk phones kept a fourth list of users. Updating a kiosk meant copying files onto it by hand.</p>
-      <p>None of that was anyone's fault. It's what happens when a team grows faster than its tools. But it meant nobody could answer simple questions with confidence. Where is kit 300? Who has it? Is it whole? So I set out to answer those questions once, in one place.</p>
+      <h2 class="case-h2">Why I built it</h2>
+      <p>When I started this, PROTO ran on three separate web apps, each with its own database. The desk phones kept a fourth list of users. Updating a kiosk meant copying files onto it by hand.</p>
+      <p>The real problem was that simple questions took too long to answer. Where is kit 300? Who has it? Is anything missing from it? I wanted one place that could answer those.</p>
     </div>
   </section>
 
@@ -91,9 +91,9 @@
     <div class="case-wide case-split">
       <div>
         <h2 class="case-h2">Try the kiosk</h2>
-        <p>This is the checkout flow a teammate walks through at a kiosk in our lab. Tap the badge, pick where to go, scan the kit, take it. The receipt prints and the system records the loan.</p>
-        <p>The buttons and confirmation lines are the real ones from the kiosk software. The person and the kit are made up for this page.</p>
-        <p class="case-note">Every tap target on the real kiosk is at least 64 pixels tall, and no text is smaller than 18 pixels. It gets used standing up, in a hurry, by people carrying robots.</p>
+        <p>This is the checkout flow at a kiosk in our lab. Tap your badge, pick where to go, scan the kit and take it. The receipt prints and the loan is recorded.</p>
+        <p>The buttons and wording come from the real kiosk software. The person and the kit are made up for this page.</p>
+        <p class="case-note">On the real kiosk every tap target is at least 64 pixels tall and no text is smaller than 18 pixels, because people use it standing up.</p>
       </div>
       <div class="k-bench">
         <div class="k-ipad">
@@ -154,7 +154,7 @@
           </div>
         </div>
         <div class="k-log" id="klog" aria-label="What the system records"><div><time>--:--</time><span>Waiting for a badge tap. Each step you take is recorded here.</span></div></div>
-        <p class="case-demo-caption">The log under the kiosk shows what PROTO Connect writes down at each step. That record is the whole point. It's how the team knows where everything is without asking.</p>
+        <p class="case-demo-caption">The log under the kiosk shows what PROTO Connect records at each step. That record is how the team knows where everything is without asking around.</p>
       </div>
     </div>
   </section>
@@ -184,10 +184,10 @@
             </g>
           </svg>
           <ul>
-            <li>Three apps, three databases, one shared cookie holding them together.</li>
+            <li>Three apps and three databases, tied together with a shared cookie.</li>
             <li>The old inventory backend was one 10,800-line file.</li>
-            <li>Kiosk updates were copied over by hand. One kiosk had been unreachable for 55 days before anyone noticed.</li>
-            <li>Money lived in a spreadsheet fed by an automation, with 141 loose receipt files.</li>
+            <li>Kiosk updates were copied over by hand. One kiosk had been offline for 55 days.</li>
+            <li>Finance lived in a spreadsheet, with 141 loose receipt files.</li>
           </ul>
         </div>
         <div class="case-card">
@@ -211,8 +211,8 @@
           </svg>
           <ul>
             <li>One identity and one database for the whole organization.</li>
-            <li>Kiosk updates ship as versioned releases to a test kiosk first, and roll back on their own if a kiosk comes up unhealthy.</li>
-            <li>One golden SD card image. A new Pi is told its job and sets itself up.</li>
+            <li>Kiosk updates ship as versioned releases to a test kiosk first, and roll back by themselves if a kiosk comes up unhealthy.</li>
+            <li>One SD card image for every Pi. A new Pi is told its job and sets itself up.</li>
             <li>Receipts, approvals and reimbursements live in the same system as the inventory they paid for.</li>
           </ul>
         </div>
@@ -223,14 +223,14 @@
   <section class="case-body light">
     <div class="case-wide">
       <h2 class="case-h2">What it does now</h2>
-      <p>PROTO Connect grew into the place the team runs from. The parts that matter most to how we make things:</p>
+      <p>It started as inventory and kept growing as we needed more. These are the parts we use most:</p>
       <div class="case-facts">
-        <div class="case-fact"><b>Serialized inventory</b><span>Every kit, part and bin carries a PROTO serial. Checkouts, returns, problem tickets, work orders and room audits all hang off it.</span></div>
-        <div class="case-fact"><b>Kit recipes</b><span>Each kit type has a recipe of expected parts. An audit at the kiosk counts against it, so a missing motor shows up before a classroom finds it.</span></div>
+        <div class="case-fact"><b>Serialized inventory</b><span>Every kit, part and bin has a PROTO serial number. Checkouts, returns, problem tickets, work orders and room audits are all tied to it.</span></div>
+        <div class="case-fact"><b>Kit recipes</b><span>Each kit type has a recipe of the parts it should contain. An audit at the kiosk counts against it, so we find a missing motor before a teacher does.</span></div>
         <div class="case-fact"><b>Incoming parcels</b><span>Orders are tracked across UPS, FedEx, USPS and DHL, so the team knows what is arriving and when.</span></div>
-        <div class="case-fact"><b>3D printer farm</b><span>A Pi runs the printers on their own network. Print queues, runout alerts, and part serial numbers cut into the model before it's sliced.</span></div>
-        <div class="case-fact"><b>Time clock</b><span>Badge in at a kiosk. It replaced a weekly timesheet. A time study cut the kiosk's countdown from 15 seconds to 5, because people were standing there waiting to punch in.</span></div>
-        <div class="case-fact"><b>Fleet management</b><span>Every Pi reports its health. One screen shows what each one is doing, and it can update or restart them remotely.</span></div>
+        <div class="case-fact"><b>3D printer farm</b><span>A Pi runs our printers on their own network. It handles print queues and filament runout alerts, and it can cut a part's serial number into the model before it is sliced.</span></div>
+        <div class="case-fact"><b>Time clock</b><span>You badge in at a kiosk, which replaced a weekly timesheet. We cut the kiosk's countdown from 15 seconds to 5 because people were standing there waiting to clock in.</span></div>
+        <div class="case-fact"><b>Fleet management</b><span>Every Pi reports its health. One screen shows what each one is doing, and I can update or restart them remotely.</span></div>
       </div>
     </div>
   </section>
@@ -255,14 +255,14 @@
           </g>
         </svg>
       </div>
-      <p class="case-note" style="margin-top:12px">Simplified on purpose. Real hostnames and network details stay off a public page.</p>
+      <p class="case-note" style="margin-top:12px">This is simplified. Real hostnames and network details are left off a public page.</p>
     </div>
   </section>
 
   <section class="case-body light">
     <div class="case-col">
       <h2 class="case-h2">By the numbers</h2>
-      <p>Counted from the code in November 2026. "Measured" means counted or recorded. "Target" is a design goal nobody has timed yet.</p>
+      <p>Counted from the code in November 2026. "Measured" means counted or recorded. "Target" is a design goal we haven't timed yet.</p>
       <table class="case-table">
         <thead><tr><th>What</th><th style="text-align:right">Figure</th><th>Status</th></tr></thead>
         <tbody>
@@ -270,7 +270,7 @@
           <tr><td>Database tables, across 15 schemas</td><td class="num">204</td><td><span class="case-tag">MEASURED</span></td></tr>
           <tr><td>Database migrations shipped</td><td class="num">137</td><td><span class="case-tag">MEASURED</span></td></tr>
           <tr><td>Automated test files</td><td class="num">330</td><td><span class="case-tag">MEASURED</span></td></tr>
-          <tr><td>Kiosk chooser countdown, after a time study</td><td class="num">15 s → 5 s</td><td><span class="case-tag">MEASURED</span></td></tr>
+          <tr><td>Kiosk chooser countdown</td><td class="num">15 s → 5 s</td><td><span class="case-tag">MEASURED</span></td></tr>
           <tr><td>Merge to live</td><td class="num">~5 min</td><td><span class="case-tag">TARGET</span></td></tr>
           <tr><td>New Pi, box to working</td><td class="num">~15 min</td><td><span class="case-tag">TARGET</span></td></tr>
         </tbody>
@@ -279,7 +279,7 @@
   </section>
 
   <section class="case-honest">
-    <p><strong>How I built it.</strong> I designed PROTO Connect and the kiosk fleet and directed their build with AI coding tools. I wrote the requirements, decided the architecture, set the tests every change has to pass, and made the go or no-go call on every release. The tools typed most of the code. The judgment, and the responsibility when it broke at 7 AM before a class, were mine.</p>
+    <p><strong>How I built it.</strong> I built PROTO Connect and the kiosks with AI-assisted development. I decide what gets built and how it fits together, I set the tests every change has to pass, and I make the call on what ships. The AI tools write most of the code, so I don't claim to be a software developer in the traditional sense. I do run it and fix it when it breaks, and our team works out of it.</p>
   </section>
 
   <div class="case-next">

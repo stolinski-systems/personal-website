@@ -13,20 +13,20 @@
   const motor = n => ({
     tag: 'MOTOR PORT · ' + n,
     title: 'Port ' + n + ': a motor port',
-    body: 'Ports 0 to 3 drive motors. Each one is a 6P6C jack, the same kind of plug as an old phone handset cord: it only goes in one way and it clicks when it is in. Two motor driver chips behind these ports do the heavy lifting.',
-    call: 'Older boards browned out when a motor slammed from full forward to full reverse, and the brain could reset. So the firmware caps throttle at 90%. Students never notice the last 10%. They would notice a robot that reboots.'
+    body: 'Ports 0 to 3 drive motors. Each one is a 6P6C jack (the same style of plug as a phone line), so it only goes in one way and clicks when it is in. Two motor driver chips behind these ports supply the current.',
+    call: 'Older boards could brown out and reset when a motor went from full forward to full reverse. The firmware now caps throttle at 90% to prevent that.'
   });
   const sensor = n => ({
     tag: 'SENSOR PORT · ' + n,
     title: 'Port ' + n + ': a sensor port',
-    body: 'Ports 4 to 7 are for sensors. Same 6P6C jack as the motor ports, so there is one kind of cable in the box, not two.',
-    call: 'Students rewire. They unplug things to see what happens, and they should. So it is a team rule that every model we design leaves room for a plug, and a finger, in front of every port, wired or not.'
+    body: 'Ports 4 to 7 are for sensors. They use the same 6P6C jack as the motor ports, so there is only one kind of cable in the box.',
+    call: 'Students unplug and rewire things, and they should. So every model we design has to leave room for a plug (and a finger) in front of every port, whether it is wired or not.'
   });
   const keyOther = k => ({
     tag: 'BUTTON ' + k,
     title: 'Button ' + k,
-    body: 'B, C and D belong to the student. A program can ask "is button ' + k + ' pressed?" with a single block, so a robot can take orders without a laptop attached.',
-    call: 'Buttons and lights are picked on a block by name. There is nothing to set up first, which is one less thing a first-time teacher has to get right.'
+    body: 'B, C and D are for the student. A program can check whether button ' + k + ' is pressed with one block, so the robot can be controlled without a laptop attached.',
+    call: 'Buttons and lights are picked by name on a block. There is nothing to set up first, which is one less thing for a first-time teacher to get right.'
   });
 
   const PARTS = {
@@ -35,21 +35,21 @@
     ka: {
       tag: 'BUTTON A',
       title: 'Button A: the start button',
-      body: 'Press A and the program runs. Press it again after every change you send. It is the one button a first lesson needs.',
-      call: 'One way to start, every time, on every robot. A teacher only has to remember "press A," and the class can remind each other.'
+      body: 'Press A and the program runs. Press it again after each change you send.',
+      call: 'There is one way to start a program on every robot. A teacher only has to remember "press A."'
     },
     kb: keyOther('B'), kc: keyOther('C'), kd: keyOther('D'),
     leds: {
       tag: 'LIGHTS',
       title: 'Two status lights, L1 and L2',
       body: 'Two small lights on top. A student program can switch them on, off, or flash them with a block.',
-      call: 'Lights are the cheapest debugger there is. "Turn L1 on when the loop starts" tells a student where their program is without reading a single line of output.'
+      call: 'Lights are a simple way to debug. "Turn L1 on when the loop starts" shows a student where their program is without reading any output.'
     },
     mcu: {
       tag: 'INSIDE THE CASE',
       title: 'The RP2040 microcontroller',
       body: 'The board is built around an RP2040, and it runs CircuitPython. The Python a student sees in the code view is the Python that runs here.',
-      call: 'CircuitPython means the language on the robot is the language students can keep using later. Blocks are the on-ramp, not a dead end.'
+      call: 'CircuitPython is real Python, so students can keep using the same language after they move past blocks.'
     },
     drv: {
       tag: 'INSIDE THE CASE',
@@ -60,14 +60,14 @@
     usb: {
       tag: 'USB',
       title: 'USB: how a program gets on the robot',
-      body: 'Plug the brain into a computer and it shows up as a USB drive. "Send to Brain" in the app writes the program file onto it. On an iPad, the team\'s iOS app does the sending.',
-      call: 'A drive is something every school computer already understands. No driver installs, no IT ticket, no pairing ritual. The fewer steps between "done coding" and "robot moves," the more lessons actually finish.'
+      body: 'Plug the brain into a computer and it shows up as a USB drive. "Send to Brain" in the app writes the program file onto it. On an iPad, our iOS app does the sending.',
+      call: 'Every school computer already knows what a USB drive is, so there are no drivers to install and nothing to pair. We want as few steps as possible between writing code and seeing the robot move.'
     },
     pwr: {
       tag: 'POWER',
       title: 'Battery input',
       body: 'The 9 to 12 V battery pack plugs in here and mounts on the robot like any other part.',
-      call: 'Reverse-polarity protection on this input. In a classroom, a plug will eventually go in wrong. The board should survive that, not the lesson plan.'
+      call: 'The input has reverse-polarity protection, because in a classroom a plug will eventually go in the wrong way.'
     }
   };
 

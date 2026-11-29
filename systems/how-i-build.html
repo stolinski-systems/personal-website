@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How I Build · Patrick Stolinski</title>
   <meta name="description"
-    content="How I build software with AI agents inside guardrails: approve first, a test gate nothing skips, and a one-tap way back. The system behind it runs on one Raspberry Pi 5.">
+    content="How I build software with AI-assisted development: requirements, tests every change has to pass, approval before work starts, and a one-tap undo. It runs on a Raspberry Pi 5.">
   <meta property="og:title" content="How I Build · Patrick Stolinski">
-  <meta property="og:description" content="AI does the typing. I own the requirements, the tests and the go or no-go. A system called Secretary General keeps that split honest.">
+  <meta property="og:description" content="I build software with AI-assisted development. These are the rules and tests I use to make sure what ships is right.">
   <meta property="og:image" content="https://patrickstolinski.com/img/patrick.jpg">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,8 +117,8 @@
 
   <header class="case-hero">
     <div class="kicker">CASE STUDY · HOW I BUILD</div>
-    <h1 class="case-title">AI does the typing. I own what ships.</h1>
-    <p class="case-lede">I build most of my software with AI coding agents, inside guardrails I designed. The agent writes the code. I write the requirements, set the tests every change has to pass, and make the go or no-go call. A system I built called Secretary General keeps that split honest, on one Raspberry Pi 5 that never sleeps.</p>
+    <h1 class="case-title">How I build software with AI-assisted development</h1>
+    <p class="case-lede">I don't write most of my code by hand. I build with AI coding tools, and I'd rather say that plainly. So I've had to get good at the other parts: writing clear requirements, setting tests every change has to pass, and deciding what ships. I built a system called Secretary General to hold me to that. It runs on one Raspberry Pi 5.</p>
     <div class="case-figs">
       <div class="case-fig"><b>88</b><span>architecture decisions written down, each with its reasons</span></div>
       <div class="case-fig"><b>171</b><span>missions in the busiest single week</span></div>
@@ -130,9 +130,9 @@
   <section class="case-body">
     <div class="case-col">
       <h2 class="case-h2">Why I work this way</h2>
-      <p>An AI agent can write a feature in minutes. It can also write a bad database migration in minutes. Speed was never the hard part. The hard part is knowing what you shipped, why, and how to take it back.</p>
-      <p>So I split the job in two. The agent types. I own the requirements, the tests, and the decision. Then I built a system that makes that split hard to cheat on, even when I'm tired, busy, or tempted to "just push it."</p>
-      <p>Its unit of work is a <strong>mission</strong>: one repository, one request, one guardrail profile, one AI coding session. Small enough to review. Small enough to undo. If a request is bigger than that, it becomes several missions, not one big one.</p>
+      <p>AI tools can write a feature in minutes. They can also write a mistake in minutes. So I spend my time on knowing what changed, why it changed, and how to undo it.</p>
+      <p>The AI writes the code. I own the requirements, the tests and the decision. Secretary General is how I keep that true when I'm busy or tempted to just push something.</p>
+      <p>Its unit of work is a <strong>mission</strong>: one repository, one request, one guardrail profile and one AI coding session. A mission is small enough to review and small enough to undo. A bigger request becomes several missions.</p>
     </div>
   </section>
 
@@ -140,8 +140,8 @@
     <div class="case-wide">
       <div class="case-col" style="margin:0">
         <h2 class="case-h2">Watch a mission</h2>
-        <p>Pick a request and tap Approve. You'll see what happens to every change, from a sentence somebody typed to code that's live, or code that never got there.</p>
-        <p class="case-note">Invented data. The repositories, requests and test names are made up for this page. The steps and the rules are the real ones.</p>
+        <p>Pick a request and tap Approve to see what happens to a change, from the sentence someone typed to code that's live (or code that gets stopped).</p>
+        <p class="case-note">The repositories, requests and test names are made up for this page. The steps and the rules are real.</p>
       </div>
       <div class="md-grid">
         <div>
@@ -182,39 +182,29 @@
 
   <section class="case-body">
     <div class="case-wide">
-      <h2 class="case-h2">Rules I don't bend</h2>
-      <p>Each of these started as a decision I wrote down with its reasons. Changing one means writing a new decision that says what changed and why. Not quietly editing the old one.</p>
+      <h2 class="case-h2">The rules</h2>
+      <p>Each of these is a decision I wrote down with its reasons. If I change one, I write a new decision that says what changed and why.</p>
       <div class="case-facts">
-        <div class="case-fact"><b>Approve before any code</b><span>A teammate's request first gets a read-only pass that drafts the plan: what changes, how, which files, and a risk label. I approve it in one tap from an email. My own requests skip the draft, because my submission is the approval.</span></div>
-        <div class="case-fact"><b>The test gate is not optional</b><span>Typecheck and tests run on every change. Green means commit and push to the deploy branch, live in about five minutes. Red stops the mission and emails me the failure. No lane gets to skip it.</span></div>
-        <div class="case-fact"><b>Every change has a way back</b><span>Anything that ships gets a revert button. A mission isn't done until its undo works. That's what lets me approve before the work instead of reviewing a pile of code after it.</span></div>
-        <div class="case-fact"><b>Labels, not walls</b><span>The risk gate marks changes red for database migrations, sign-in and payments, and guardrail for deploy scripts, credentials and the agents' own permissions. Guardrail is the loudest alarm and leads the email. Nothing decides for me. I make every go or no-go call.</span></div>
-        <div class="case-fact"><b>Capabilities, not credentials</b><span>Least privilege, enforced by what a process can do, not what it's told. The agent box holds almost nothing worth stealing. Production machines pull their own updates with read-only keys. Team sessions run as separate users.</span></div>
-        <div class="case-fact"><b>Every commit says why</b><span>Each commit carries a Why: line and a Requested-by: line. Six months later, the history answers "who asked for this, and what were they trying to fix?" without anyone's memory.</span></div>
-        <div class="case-fact"><b>Cheapest model by default</b><span>Each run picks a model from a price ladder, and the default is the cheapest one. Reaching for a heavier model is a choice I make on purpose, one run at a time.</span></div>
+        <div class="case-fact"><b>Approve before any code</b><span>A teammate's request first gets a read-only pass that drafts the plan: what changes, how, which files, and a risk label. I approve it in one tap from an email. My own requests skip the draft because submitting them is the approval.</span></div>
+        <div class="case-fact"><b>Tests run on every change</b><span>Typecheck and tests run on every change. If they pass, the change is committed and goes live in about five minutes. If they fail, the mission stops and emails me the failure. Nothing gets to skip this.</span></div>
+        <div class="case-fact"><b>Every change can be undone</b><span>Anything that ships gets a revert button, and a mission isn't done until its undo works. That's what makes it safe to approve work before it's written.</span></div>
+        <div class="case-fact"><b>Risk labels</b><span>Changes to database migrations, sign-in and payments get a red label. Changes to deploy scripts, credentials and the agents' own permissions get a guardrail label, which is the loudest warning and leads the email. The labels don't decide anything. I make every go or no-go call.</span></div>
+        <div class="case-fact"><b>Limit what it can do</b><span>The agent box holds almost nothing worth stealing. Production machines pull their own updates with read-only keys, and team sessions run as separate users. I would rather limit what a process can do than trust what it was told.</span></div>
+        <div class="case-fact"><b>Every commit says why</b><span>Commits carry a Why: line and a Requested-by: line, so the history shows who asked for a change and what they were trying to fix.</span></div>
+        <div class="case-fact"><b>Cheapest model by default</b><span>Each run picks a model from a price ladder, and the default is the cheapest one. Using a heavier model is a choice I make one run at a time.</span></div>
       </div>
     </div>
   </section>
 
   <section class="case-body light">
     <div class="case-col">
-      <h2 class="case-h2">Borrowed from the cockpit</h2>
-      <p>I'm a flight instructor, and most of this came from aviation. Pilots don't run the checklist when they feel like it. They run it every time, because the day you skip it is the day it mattered. The test gate is my checklist.</p>
-      <p>Below ten thousand feet, the cockpit goes sterile: only talk that matters to the flight. A mission works the same way. One repository, one request, no side quests. If an agent reaches for a guardrail file the approval didn't name, the mission stops.</p>
-      <p>And a go-around isn't a failure. It's a plan you practiced so you're never tempted to force a bad landing. Revert is my go-around. It's cheap, it's one tap, and because it always works, I never have to defend a bad change just because it's already out there.</p>
-      <p>The whole thing runs on one Raspberry Pi 5. That constraint helps. There's no cloud cluster to hide sloppy work behind, and the box has to recover from a power cut on its own.</p>
+      <h2 class="case-h2">It also looks after the kiosks</h2>
+      <p>The same system looks after PROTO's Raspberry Pi kiosks. Every 30 minutes it checks each one, cleans up what's safe to clean, and flags what needs a person. Each morning I get one digest. If a kiosk needs a code fix, that fix goes through a mission like everything else.</p>
+      <p>I used it to build <a href="proto-connect.html">PROTO Connect</a>, the kiosk software and a semester course project. The whole thing runs on one Raspberry Pi 5, and it has to recover from a power cut without me.</p>
     </div>
   </section>
 
   <section class="case-body">
-    <div class="case-col">
-      <h2 class="case-h2">It also keeps the lights on</h2>
-      <p>The same system looks after PROTO's fleet of Raspberry Pi kiosks. Every 30 minutes it checks each one, cleans up what's safe to clean, and flags what needs a person. Each morning I get one digest instead of a dozen alerts. If something on a kiosk needs code to fix, that fix goes through a mission like everything else.</p>
-      <p>It ran the work on <a href="proto-connect.html">PROTO Connect</a>, the kiosk fleet, and a semester course project. Same rules for all three.</p>
-    </div>
-  </section>
-
-  <section class="case-body light">
     <div class="case-col">
       <h2 class="case-h2">By the numbers</h2>
       <p>Counted in November 2026. "Measured" means counted from the record. "By design" is how the system is set up to behave.</p>
@@ -232,7 +222,7 @@
   </section>
 
   <section class="case-honest">
-    <p><strong>How I built it.</strong> AI agents type most of the code. I write the requirements, design the system, set the tests every change must pass, and decide what ships. I'm upfront about that because hiding it would be the opposite of the point. The whole system exists to make it obvious who decided what.</p>
+    <p><strong>To be clear about it.</strong> AI tools write most of the code in everything on this site. I write the requirements, design how the system works, set the tests and decide what ships. I don't want anyone to assume I wrote it all by hand.</p>
   </section>
 
   <div class="case-next">

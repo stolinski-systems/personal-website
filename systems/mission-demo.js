@@ -32,7 +32,7 @@
       approach: ['Add an offset column, empty by default', 'Fill it during ingest', 'Apply it in the weekly report, with a test using a known drift'],
       files: [['migrations/0042_add_offset.sql', true], ['ingest/offset', false], ['report/weekly', false], ['report/weekly.test', false]],
       tier: ['red', 'RED · database migration'],
-      tierWhy: 'It changes the database. Migrations are hard to take back, so this one gets read twice. Red is a label, not a wall: I still decide.',
+      tierWhy: 'It changes the database. Migrations are hard to undo, so this one gets a red label and a second read. I still make the call.',
       steps: ['Read the repo map and the draft’s notes', 'Wrote the migration, empty by default', 'Wrote the ingest and report change', 'Tested a run with a known 0.4 drift', 'Committed with Why: and Requested-by:'],
       commit: 'Store calibration offset per sensor run [m-0413]\n\nWhy: the weekly report drifted after sensors were swapped.\nRequested-by: teammate',
       gate: [['Typecheck', 'ok', 'clean'], ['Unit tests', 'ok', '88 passed'], ['Build', 'ok', 'clean']],
