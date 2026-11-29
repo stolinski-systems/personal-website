@@ -18,9 +18,9 @@
     },
     {
       "title": "PROTO CONNECT",
-      "desc": "The system our team runs on: inventory, finance, tasks and communications, with Raspberry Pi kiosks. Try the kiosk.",
+      "desc": "The system our team runs on: inventory, finance, tasks and communications, with Raspberry Pi kiosks. Screenshots of the real thing inside.",
       "image": "img/work-kiosk-demo.jpg",
-      "alt": "The PROTO inventory kiosk screen showing a scanned robot kit",
+      "alt": "The real PROTO inventory kiosk showing a scanned robot kit",
       "href": "work/proto-connect.html",
       "imagePosition": "50% 0%"
     },

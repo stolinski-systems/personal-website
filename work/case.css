@@ -257,3 +257,20 @@
   .case-table { font-size: 14px; }
   .case-table td.num { font-size: 16px; }
 }
+
+/* Real screenshots with a step picker (work/shots.js) */
+.shots { margin-top: 22px; }
+.shots-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.shots-tabs button {
+  font: 700 13px var(--font-display); letter-spacing: .02em; color: var(--navy-ink);
+  background: #fff; border: 1px solid var(--border); border-radius: 99px;
+  padding: 10px 16px; min-height: 44px; cursor: pointer;
+}
+.shots-tabs button[aria-selected="true"] { background: var(--navy-ink); border-color: var(--navy-ink); color: #fff; }
+.shots-tabs button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.shots-frame { margin: 0; }
+.shots-frame img {
+  display: block; width: 100%; height: auto; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--border); box-shadow: 0 24px 50px -28px rgba(13, 28, 54, .45);
+}
+.shots-frame figcaption { margin-top: 12px; font: 400 15px/1.55 var(--font-body); color: var(--muted-on-white); }
