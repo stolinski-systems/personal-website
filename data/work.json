@@ -35,7 +35,7 @@
       "title": "HOW I BUILD WITH AI",
       "desc": "How I use AI-assisted development, and the tests and rules every change has to pass before it ships.",
       "image": "img/work-mission-flow.jpg",
-      "alt": "Diagram of a change going from request to live",
+      "alt": "A mission page showing the request, the report of what changed and the tests it ran",
       "href": "work/how-i-build.html",
       "imagePosition": "50% 0%"
     },

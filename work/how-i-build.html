@@ -135,11 +135,27 @@
     </div>
   </section>
 
-  <section class="case-body light">
+  <section class="case-body light" id="the-office">
+    <div class="case-wide">
+      <h2 class="case-h2">What it looks like</h2>
+      <p>These are screenshots of the Office, which is the page I use to run it. I ran a copy against a database I filled with made-up repositories and requests, so nothing here is real work or real spending. I cropped off the top menu, and this copy isn't running on the Pi, so the Pi's health readings are blank. Pick a screen, or click the picture to go to the next one.</p>
+      <div class="shots" data-shots>
+        <div class="shots-tabs" role="tablist" aria-label="Office screens">
+          <button type="button" role="tab" aria-selected="true" data-src="media/office-1-launch.jpg" data-cap="A request starts as a sentence. I pick the repository and the lane, and for my own requests typing it is the approval.">1. Ask</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/office-2-board.jpg" data-cap="Every mission and how it ended. Anything that shipped has a Revert button, and the one whose tests failed says it didn't ship.">2. The board</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/office-3-mission.jpg" data-cap="A mission's page keeps the request as it was typed, the report of what changed, the tests it ran, how long it took and what it cost.">3. One mission</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/office-4-costs.jpg" data-cap="What the missions cost, by day, by lane and by repository.">4. Costs</button>
+        </div>
+        <figure class="shots-frame"><img src="media/office-1-launch.jpg" alt="A request starts as a sentence. I pick the repository and the lane, and for my own requests typing it is the approval." width="1600" height="1000"><figcaption>A request starts as a sentence. I pick the repository and the lane, and for my own requests typing it is the approval.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
     <div class="case-wide">
       <div class="case-col" style="margin:0">
         <h2 class="case-h2">Watch a mission</h2>
-        <p>Pick a request and tap Approve to see what happens to a change, from the sentence someone typed to code that's live (or code that gets stopped).</p>
+        <p>This one is a drawing I made to walk through the steps, and it isn't the real screen. Pick a request and tap Approve to see what happens to a change, from the sentence someone typed to code that's live (or code that gets stopped).</p>
         <p class="case-note">The repositories, requests and test names are made up for this page. The steps and the rules are real.</p>
       </div>
       <div class="md-grid">
@@ -179,7 +195,7 @@
     </div>
   </section>
 
-  <section class="case-body">
+  <section class="case-body light">
     <div class="case-wide">
       <h2 class="case-h2">The rules</h2>
       <p>Each of these is a decision I wrote down with its reasons. If I change one, I write a new decision that says what changed and why.</p>
@@ -195,7 +211,7 @@
     </div>
   </section>
 
-  <section class="case-body light">
+  <section class="case-body">
     <div class="case-col">
       <h2 class="case-h2">It also looks after the kiosks</h2>
       <p>The same system looks after PROTO's Raspberry Pi kiosks. Every 30 minutes it checks each one, cleans up what is safe to clean, and flags what needs a person, and each morning I get one digest. If a kiosk needs a code fix, that fix goes through a mission like everything else.</p>
@@ -203,7 +219,7 @@
     </div>
   </section>
 
-  <section class="case-body">
+  <section class="case-body light">
     <div class="case-col">
       <h2 class="case-h2">By the numbers</h2>
       <p>Counted in November 2026. "Measured" means counted from the record. "By design" is how the system is set up to behave.</p>
@@ -239,6 +255,7 @@
   </footer>
 
   <script src="mission-demo.js"></script>
+  <script src="shots.js"></script>
 </body>
 
 </html>
