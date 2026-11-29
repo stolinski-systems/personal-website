@@ -1,19 +1,19 @@
 {
   "title": "BY DESIGN: THE WORK",
-  "tag": "SEVEN PROJECTS",
+  "tag": "SELECTED WORK",
   "intro": "From web platforms to hardware systems: projects that merge creativity, discipline, and measurable impact.",
   "tiles": [
     {
       "title": "PROTO ROBOTICS",
-      "desc": "Making real engineering feel like an adventure for elementary-age kids: a LEGO-compatible robotics kit on our own RP2040 controller, the story-driven \"Star Lantern\" curriculum, and Finn, a privacy-first AI coding tutor.",
+      "desc": "Making real engineering feel like an adventure for kids: a LEGO-compatible robotics kit on our own RP2040 controller board, block coding that becomes real Python, and a curriculum heading into its first classroom pilot.",
       "image": "img/proto-team-2026.jpg",
       "alt": "The PROTO Robotics team",
       "variant": "featured",
       "href": "journal.html#proto",
       "chips": [
         "ROBOTICS KITS",
-        "CURRICULUM",
-        "AI TUTOR"
+        "EMBEDDED",
+        "CURRICULUM"
       ]
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "title": "TANGO MIKE AVIATION",
-      "desc": "Flight Technical Programs Director for aircraft marketing, brokering, closeout & acquisitions.",
+      "desc": "Director of Flight Technical Programs: aircraft sales, acquisitions and technical management for a Citation brokerage.",
       "image": "img/aircraft-sales.jpg",
       "alt": "Aircraft sales website"
     },
